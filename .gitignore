@@ -1,0 +1,25 @@
+# Data: downloaded and generated locally, never committed
+data/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python and uv
+__pycache__/
+*.py[oc]
+.venv/
+build/
+dist/
+*.egg-info
+
+# Tools
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/

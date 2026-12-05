@@ -1,0 +1,6 @@
+# Lint and format rules, checked by CI.
+target-version = "py312"
+line-length = 100
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]

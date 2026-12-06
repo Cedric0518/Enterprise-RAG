@@ -1,0 +1,14 @@
+{
+  "step": "D2",
+  "method": "BM25 (Tantivy)",
+  "index": "bm25_random_50k",
+  "tokenizer": "en_stem",
+  "fields": [
+    "title",
+    "content"
+  ],
+  "top_k": 50,
+  "split": "dev",
+  "questions": 235,
+  "commit": "2997862"
+}

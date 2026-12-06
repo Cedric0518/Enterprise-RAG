@@ -1,5 +1,3 @@
-
-
 """Score a retrieval run against the expected documents."""
 
 from collections.abc import Mapping, Sequence

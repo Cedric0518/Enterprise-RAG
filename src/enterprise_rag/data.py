@@ -22,8 +22,6 @@ def load_questions() -> pd.DataFrame:
     return pd.read_json(QUESTIONS, lines=True)
 
 
-
-
 SPLITS = ROOT / "evals" / "splits"
 
 

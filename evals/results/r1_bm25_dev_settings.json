@@ -1,0 +1,13 @@
+{
+  "step": "R1",
+  "method": "BM25 (Tantivy)",
+  "tokenizer": "en_stem",
+  "fields": [
+    "title",
+    "content"
+  ],
+  "top_k": 50,
+  "split": "dev",
+  "questions": 235,
+  "commit": "4d57678"
+}

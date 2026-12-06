@@ -14,8 +14,17 @@ FIELD_HEADER = re.compile(r"(?m)^[a-z_]+:\n")
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--strip-headers", action="store_true", help="remove lines like 'description:'")
+parser.add_argument("--subset", help="index only the uids listed in evals/subsets/<SUBSET>.txt")
 args = parser.parse_args()
-index_dir = Path("data/indexes") / ("bm25_no_headers" if args.strip_headers else "bm25")
+
+name = "bm25"
+if args.strip_headers:
+    name += "_no_headers"
+keep = None
+if args.subset:
+    name += f"_{args.subset}"
+    keep = set(Path(f"evals/subsets/{args.subset}.txt").read_text().split())
+index_dir = Path("data/indexes") / name
 
 if index_dir.exists():
     shutil.rmtree(index_dir)
@@ -36,6 +45,8 @@ n = 0
 corpus = pq.ParquetFile(CORPUS)
 for batch in corpus.iter_batches(batch_size=20_000, columns=["uid", "doc_id", "title", "content"]):
     for row in batch.to_pylist():
+        if keep is not None and row["uid"] not in keep:
+            continue
         if args.strip_headers:
             row["content"] = FIELD_HEADER.sub("", row["content"])
         writer.add_document(tantivy.Document(**row))

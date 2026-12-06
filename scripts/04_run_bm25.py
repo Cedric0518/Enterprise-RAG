@@ -15,8 +15,9 @@ TOP_K = 50
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--index", default="bm25", help="folder name under data/indexes")
+parser.add_argument("--step", default="r1", help="plan step, used in the result file names")
 args = parser.parse_args()
-name = f"r1_{args.index}_dev"
+name = f"{args.step}_{args.index}_dev"
 
 index = tantivy.Index.open(str(Path("data/indexes") / args.index))
 searcher = index.searcher()
@@ -34,7 +35,7 @@ print(summary)
 
 commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
 settings = {
-    "step": "R1",
+    "step": args.step.upper(),
     "method": "BM25 (Tantivy)",
     "index": args.index,
     "tokenizer": "en_stem",

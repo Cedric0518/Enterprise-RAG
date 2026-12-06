@@ -1,5 +1,7 @@
 """Build a BM25 index of the corpus with Tantivy, stored on disk."""
 
+import argparse
+import re
 import shutil
 import time
 from pathlib import Path
@@ -8,11 +10,16 @@ import pyarrow.parquet as pq
 import tantivy
 
 CORPUS = Path("data/processed/corpus.parquet")
-INDEX = Path("data/indexes/bm25")
+FIELD_HEADER = re.compile(r"(?m)^[a-z_]+:\n")
 
-if INDEX.exists():
-    shutil.rmtree(INDEX)
-INDEX.mkdir(parents=True)
+parser = argparse.ArgumentParser()
+parser.add_argument("--strip-headers", action="store_true", help="remove lines like 'description:'")
+args = parser.parse_args()
+index_dir = Path("data/indexes") / ("bm25_no_headers" if args.strip_headers else "bm25")
+
+if index_dir.exists():
+    shutil.rmtree(index_dir)
+index_dir.mkdir(parents=True)
 
 builder = tantivy.SchemaBuilder()
 builder.add_text_field("uid", stored=True, tokenizer_name="raw")
@@ -21,7 +28,7 @@ builder.add_text_field("title", tokenizer_name="en_stem")
 builder.add_text_field("content", tokenizer_name="en_stem")
 schema = builder.build()
 
-index = tantivy.Index(schema, path=str(INDEX))
+index = tantivy.Index(schema, path=str(index_dir))
 writer = index.writer(heap_size=500_000_000)
 
 start = time.time()
@@ -29,8 +36,10 @@ n = 0
 corpus = pq.ParquetFile(CORPUS)
 for batch in corpus.iter_batches(batch_size=20_000, columns=["uid", "doc_id", "title", "content"]):
     for row in batch.to_pylist():
+        if args.strip_headers:
+            row["content"] = FIELD_HEADER.sub("", row["content"])
         writer.add_document(tantivy.Document(**row))
         n += 1
 writer.commit()
 writer.wait_merging_threads()
-print(f"{n} documents indexed in {time.time() - start:.0f} s")
+print(f"{n} documents indexed in {index_dir} in {time.time() - start:.0f} s")

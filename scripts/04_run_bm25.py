@@ -1,5 +1,6 @@
 """Search the dev questions with BM25 and save the scores."""
 
+import argparse
 import json
 import subprocess
 from pathlib import Path
@@ -9,11 +10,15 @@ import tantivy
 from enterprise_rag.data import load_split
 from enterprise_rag.evaluate import score_run, summarize
 
-INDEX = Path("data/indexes/bm25")
 OUT = Path("evals/results")
 TOP_K = 50
 
-index = tantivy.Index.open(str(INDEX))
+parser = argparse.ArgumentParser()
+parser.add_argument("--index", default="bm25", help="folder name under data/indexes")
+args = parser.parse_args()
+name = f"r1_{args.index}_dev"
+
+index = tantivy.Index.open(str(Path("data/indexes") / args.index))
 searcher = index.searcher()
 questions = load_split("dev")
 
@@ -31,6 +36,7 @@ commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=
 settings = {
     "step": "R1",
     "method": "BM25 (Tantivy)",
+    "index": args.index,
     "tokenizer": "en_stem",
     "fields": ["title", "content"],
     "top_k": TOP_K,
@@ -39,6 +45,6 @@ settings = {
     "commit": commit.stdout.strip(),
 }
 OUT.mkdir(parents=True, exist_ok=True)
-scores.to_csv(OUT / "r1_bm25_dev_scores.csv", index=False)
-summary.to_csv(OUT / "r1_bm25_dev_summary.csv")
-(OUT / "r1_bm25_dev_settings.json").write_text(json.dumps(settings, indent=2) + "\n")
+scores.to_csv(OUT / f"{name}_scores.csv", index=False)
+summary.to_csv(OUT / f"{name}_summary.csv")
+(OUT / f"{name}_settings.json").write_text(json.dumps(settings, indent=2) + "\n")

@@ -1,0 +1,15 @@
+{
+  "step": "R2",
+  "method": "BM25 (Tantivy)",
+  "index": "bm25_hard_50k_c256",
+  "tokenizer": "en_stem",
+  "fields": [
+    "title",
+    "content"
+  ],
+  "top_k": 50,
+  "hits": 200,
+  "split": "dev",
+  "questions": 235,
+  "commit": "477d2ff"
+}

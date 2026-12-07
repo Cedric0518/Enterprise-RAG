@@ -10,7 +10,7 @@ from enterprise_rag.chunking import n_tokens, normalize, split_text
 from enterprise_rag.data import connect
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--subset", default="hard_50k", help="uids listed in evals/subsets/<SUBSET>.txt")
+parser.add_argument("--subset", default="hard_50k", help="uids in evals/subsets/<SUBSET>.txt")
 parser.add_argument("--max-tokens", type=int, required=True, help="token budget of a chunk")
 args = parser.parse_args()
 

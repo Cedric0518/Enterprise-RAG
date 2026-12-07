@@ -15,7 +15,7 @@ FIELD_HEADER = re.compile(r"(?m)^[a-z_]+:\n")
 parser = argparse.ArgumentParser()
 parser.add_argument("--strip-headers", action="store_true", help="remove lines like 'description:'")
 parser.add_argument("--subset", help="index only the uids listed in evals/subsets/<SUBSET>.txt")
-parser.add_argument("--chunks", type=int, help="index data/processed/chunks_<SUBSET>_<CHUNKS>.parquet")
+parser.add_argument("--chunks", type=int, help="index data/processed/chunks_<SUBSET>_<N>.parquet")
 args = parser.parse_args()
 
 name = "bm25"

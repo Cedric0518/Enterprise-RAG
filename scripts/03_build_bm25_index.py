@@ -15,6 +15,7 @@ FIELD_HEADER = re.compile(r"(?m)^[a-z_]+:\n")
 parser = argparse.ArgumentParser()
 parser.add_argument("--strip-headers", action="store_true", help="remove lines like 'description:'")
 parser.add_argument("--subset", help="index only the uids listed in evals/subsets/<SUBSET>.txt")
+parser.add_argument("--chunks", type=int, help="index data/processed/chunks_<SUBSET>_<CHUNKS>.parquet")
 args = parser.parse_args()
 
 name = "bm25"
@@ -24,6 +25,11 @@ keep = None
 if args.subset:
     name += f"_{args.subset}"
     keep = set(Path(f"evals/subsets/{args.subset}.txt").read_text().split())
+    source = CORPUS
+if args.chunks:
+    source = Path(f"data/processed/chunks_{args.subset}_{args.chunks}.parquet")
+    name += f"_c{args.chunks}"
+    keep = None
 index_dir = Path("data/indexes") / name
 
 if index_dir.exists():
@@ -42,7 +48,7 @@ writer = index.writer(heap_size=500_000_000)
 
 start = time.time()
 n = 0
-corpus = pq.ParquetFile(CORPUS)
+corpus = pq.ParquetFile(source)
 for batch in corpus.iter_batches(batch_size=20_000, columns=["uid", "doc_id", "title", "content"]):
     for row in batch.to_pylist():
         if keep is not None and row["uid"] not in keep:

@@ -16,17 +16,20 @@ TOP_K = 50
 parser = argparse.ArgumentParser()
 parser.add_argument("--index", default="bm25", help="folder name under data/indexes")
 parser.add_argument("--step", default="r1", help="plan step, used in the result file names")
+parser.add_argument("--hits", type=int, default=TOP_K, help="results fetched before deduplication")
 args = parser.parse_args()
 name = f"{args.step}_{args.index}_dev"
 
 index = tantivy.Index.open(str(Path("data/indexes") / args.index))
 searcher = index.searcher()
+if searcher.num_docs == 0:
+    raise SystemExit(f"index {args.index} is empty, build it first")
 questions = load_split("dev")
 
 run = {}
 for q in questions.itertuples():
     query, _errors = index.parse_query_lenient(q.question, ["title", "content"])
-    hits = searcher.search(query, TOP_K).hits
+    hits = searcher.search(query, args.hits).hits
     run[q.question_id] = [searcher.doc(address)["doc_id"][0] for _score, address in hits]
 
 scores = score_run(run, questions)
@@ -41,6 +44,7 @@ settings = {
     "tokenizer": "en_stem",
     "fields": ["title", "content"],
     "top_k": TOP_K,
+    "hits": args.hits,
     "split": "dev",
     "questions": len(questions),
     "commit": commit.stdout.strip(),

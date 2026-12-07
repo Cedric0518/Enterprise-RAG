@@ -15,10 +15,14 @@ parser.add_argument("--max-tokens", type=int, required=True, help="token budget 
 args = parser.parse_args()
 
 uids = Path(f"evals/subsets/{args.subset}.txt").read_text().split()
-docs = connect().execute(
-    "SELECT uid, doc_id, source, title, content FROM docs WHERE uid IN (SELECT unnest(?))",
-    [uids],
-).df()
+docs = (
+    connect()
+    .execute(
+        "SELECT uid, doc_id, source, title, content FROM docs WHERE uid IN (SELECT unnest(?))",
+        [uids],
+    )
+    .df()
+)
 
 start = time.time()
 rows = []

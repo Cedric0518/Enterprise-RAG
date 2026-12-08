@@ -1,0 +1,63 @@
+"""Search the dev questions with dense vectors (exact cosine) and save the scores."""
+
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from enterprise_rag.data import load_split
+from enterprise_rag.dense import search
+from enterprise_rag.embeddings import client, embed
+from enterprise_rag.evaluate import score_run, summarize
+
+OUT = Path("evals/results")
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--subset", default="hard_50k", help="name used in the chunk file")
+parser.add_argument("--chunk-size", type=int, default=512, help="token budget of the chunks")
+parser.add_argument("--step", default="r3", help="plan step, used in the result file names")
+parser.add_argument("--hits", type=int, default=200, help="chunks fetched before deduplication")
+args = parser.parse_args()
+
+deployment = os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"]
+run_name = f"{args.subset}_c{args.chunk_size}_{deployment}"
+chunk_file = f"data/processed/chunks_{args.subset}_{args.chunk_size}.parquet"
+doc_ids = pd.read_parquet(chunk_file, columns=["doc_id"]).doc_id.to_numpy()
+
+paths = sorted(Path("data/embeddings", run_name).glob("part-[0-9][0-9][0-9][0-9][0-9].npy"))
+parts = [np.load(p, mmap_mode="r") for p in paths]
+embedded = sum(len(p) for p in parts)
+if embedded != len(doc_ids):
+    raise SystemExit(f"{embedded} of {len(doc_ids)} chunks embedded, finish 07_embed_chunks.py")
+
+questions = load_split("dev")
+query_vectors, _tokens = embed(client(), deployment, questions.question.tolist())
+rows = search(parts, query_vectors, k=args.hits)
+run = {qid: doc_ids[r].tolist() for qid, r in zip(questions.question_id, rows, strict=True)}
+
+scores = score_run(run, questions)
+summary = summarize(scores)
+print(summary)
+
+commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+settings = {
+    "step": args.step.upper(),
+    "method": "dense, exact cosine search",
+    "model": deployment,
+    "subset": args.subset,
+    "chunk_size": args.chunk_size,
+    "chunk_prefix": "title",
+    "hits": args.hits,
+    "split": "dev",
+    "questions": len(questions),
+    "commit": commit.stdout.strip(),
+}
+name = f"{args.step}_dense_{run_name}_dev"
+OUT.mkdir(parents=True, exist_ok=True)
+scores.to_csv(OUT / f"{name}_scores.csv", index=False)
+summary.to_csv(OUT / f"{name}_summary.csv")
+(OUT / f"{name}_settings.json").write_text(json.dumps(settings, indent=2) + "\n")

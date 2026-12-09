@@ -21,18 +21,30 @@ parser.add_argument("--subset", default="hard_50k", help="name used in the chunk
 parser.add_argument("--chunk-size", type=int, default=512, help="token budget of the chunks")
 parser.add_argument("--step", default="r3", help="plan step, used in the result file names")
 parser.add_argument("--hits", type=int, default=200, help="chunks fetched before deduplication")
+parser.add_argument("--vectors", help="reuse this run's vectors (e.g. all), keeping --subset docs")
 args = parser.parse_args()
 
 deployment = os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"]
-run_name = f"{args.subset}_c{args.chunk_size}_{deployment}"
-chunk_file = f"data/processed/chunks_{args.subset}_{args.chunk_size}.parquet"
-doc_ids = pd.read_parquet(chunk_file, columns=["doc_id"]).doc_id.to_numpy()
+source = args.vectors or args.subset
+run_name = f"{source}_c{args.chunk_size}_{deployment}"
+chunk_file = f"data/processed/chunks_{source}_{args.chunk_size}.parquet"
+chunks = pd.read_parquet(chunk_file, columns=["uid", "doc_id"])
 
 paths = sorted(Path("data/embeddings", run_name).glob("part-[0-9][0-9][0-9][0-9][0-9].npy"))
 parts = [np.load(p, mmap_mode="r") for p in paths]
 embedded = sum(len(p) for p in parts)
-if embedded != len(doc_ids):
-    raise SystemExit(f"{embedded} of {len(doc_ids)} chunks embedded, finish 07_embed_chunks.py")
+if embedded != len(chunks):
+    raise SystemExit(f"{embedded} of {len(chunks)} chunks embedded, finish 07_embed_chunks.py")
+
+doc_ids = chunks.doc_id.to_numpy()
+if args.vectors:
+    keep = set(Path(f"evals/subsets/{args.subset}.txt").read_text().split())
+    mask = chunks.uid.str.rsplit("@", n=1).str[0].isin(keep).to_numpy()
+    starts = np.cumsum([0] + [len(p) for p in parts[:-1]])
+    parts = [np.asarray(p[mask[s : s + len(p)]]) for p, s in zip(parts, starts, strict=True)]
+    doc_ids = doc_ids[mask]
+    run_name = f"{args.subset}_from_{run_name}"
+    print(f"{mask.sum()} of {len(mask)} chunks kept for {args.subset}")
 
 questions = load_split("dev")
 query_vectors, _tokens = embed(client(), deployment, questions.question.tolist())
@@ -49,6 +61,7 @@ settings = {
     "method": "dense, exact cosine search",
     "model": deployment,
     "subset": args.subset,
+    "vectors": source,
     "chunk_size": args.chunk_size,
     "chunk_prefix": "title",
     "hits": args.hits,

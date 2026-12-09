@@ -1,0 +1,12 @@
+{
+  "step": "R3",
+  "method": "dense, exact cosine search",
+  "model": "text-embedding-3-small",
+  "subset": "all",
+  "chunk_size": 512,
+  "chunk_prefix": "title",
+  "hits": 200,
+  "split": "dev",
+  "questions": 235,
+  "commit": "c91b57e"
+}

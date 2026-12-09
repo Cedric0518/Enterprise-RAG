@@ -25,7 +25,7 @@ keep = None
 if args.subset:
     name += f"_{args.subset}"
     keep = set(Path(f"evals/subsets/{args.subset}.txt").read_text().split())
-    source = CORPUS
+source = CORPUS
 if args.chunks:
     source = Path(f"data/processed/chunks_{args.subset}_{args.chunks}.parquet")
     name += f"_c{args.chunks}"

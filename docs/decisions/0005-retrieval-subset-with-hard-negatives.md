@@ -1,6 +1,6 @@
 # 0005. Retrieval subset with hard negatives
 
-- Status: Accepted
+- Status: Replaced by 0008
 - Date: 2026-12-06
 
 ## Context

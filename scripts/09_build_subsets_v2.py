@@ -22,6 +22,7 @@ OUT = Path("evals/subsets")
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--chunk-size", type=int, default=512, help="chunks of the full-corpus run")
+parser.add_argument("--only-negatives", action="store_true", help="write negatives, keep subsets")
 args = parser.parse_args()
 
 deployment = os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"]
@@ -63,11 +64,20 @@ for rows in search(parts, vectors, k=CHUNK_HITS):
     dense.update(dedupe(chunk_docs[rows].tolist())[:NEGATIVES_PER_QUESTION])
 dense -= gold
 
-# 4. Fill with random documents; the smaller subset is included in the larger one.
+# 4. Save both lists of negatives, so that later runs can tell where their errors come from.
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "negatives_bm25.txt").write_text("\n".join(sorted(bm25)) + "\n")
+(OUT / f"negatives_dense_{deployment}.txt").write_text("\n".join(sorted(dense)) + "\n")
+if args.only_negatives:
+    kept = set((OUT / "hard_v2_50k.txt").read_text().split())
+    missing = len((bm25 | dense) - kept)
+    print(f"BM25 {len(bm25)}, dense {len(dense)}, missing from hard_v2_50k: {missing}")
+    raise SystemExit
+
+# 5. Fill with random documents; the smaller subset is included in the larger one.
 negatives = bm25 | dense
 rest = sorted(set(all_uids) - gold - negatives)
 random.Random(SEED).shuffle(rest)
-OUT.mkdir(parents=True, exist_ok=True)
 for size in SIZES:
     fill = size - len(gold) - len(negatives)
     if fill < 0:

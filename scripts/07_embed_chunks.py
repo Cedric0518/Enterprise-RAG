@@ -1,15 +1,14 @@
-"""Embed the chunks of a subset with an Azure OpenAI deployment, in resumable shards."""
+"""Embed the chunks of a subset with the configured embedding model, in resumable shards."""
 
 import argparse
 import json
-import os
 import time
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from enterprise_rag.embeddings import PRICE_PER_MILLION, batches, client, embed
+from enterprise_rag.embeddings import PRICE_PER_MILLION, batches, client, embed, model_name
 
 SHARD = 10_000
 
@@ -20,8 +19,8 @@ parser.add_argument("--shards", type=int, help="stop after this many new shards"
 parser.add_argument("--dry-run", action="store_true", help="estimate the cost, call nothing")
 args = parser.parse_args()
 
-deployment = os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"]
-price = PRICE_PER_MILLION[deployment]
+model = model_name()
+price = PRICE_PER_MILLION[model]
 chunks = pd.read_parquet(
     f"data/processed/chunks_{args.subset}_{args.chunk_size}.parquet",
     columns=["title", "content", "n_tokens"],
@@ -34,7 +33,7 @@ print(f"{len(texts)} chunks, {n_shards} shards, ~{millions:.1f} M tokens, ~${mil
 if args.dry_run:
     raise SystemExit
 
-out = Path(f"data/embeddings/{args.subset}_c{args.chunk_size}_{deployment}")
+out = Path(f"data/embeddings/{args.subset}_c{args.chunk_size}_{model}")
 out.mkdir(parents=True, exist_ok=True)
 api = client()
 done = 0
@@ -48,7 +47,7 @@ for first in range(0, len(texts), SHARD):
     last = min(first + SHARD, len(texts))
     parts, tokens = [], 0
     for a, b in batches(sizes[first:last]):
-        vectors, billed = embed(api, deployment, texts[first + a : first + b])
+        vectors, billed = embed(api, model, texts[first + a : first + b])
         parts.append(vectors)
         tokens += billed
     tmp = out / f"{path.stem}.tmp.npy"

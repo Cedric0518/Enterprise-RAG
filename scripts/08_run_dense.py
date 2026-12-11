@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 import subprocess
 from pathlib import Path
 
@@ -11,7 +10,7 @@ import pandas as pd
 
 from enterprise_rag.data import load_split
 from enterprise_rag.dense import search
-from enterprise_rag.embeddings import client, embed
+from enterprise_rag.embeddings import PROVIDER, client, embed_many, model_name
 from enterprise_rag.evaluate import score_run, summarize
 
 OUT = Path("evals/results")
@@ -24,9 +23,9 @@ parser.add_argument("--hits", type=int, default=200, help="chunks fetched before
 parser.add_argument("--vectors", help="reuse this run's vectors (e.g. all), keeping --subset docs")
 args = parser.parse_args()
 
-deployment = os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"]
+model = model_name()
 source = args.vectors or args.subset
-run_name = f"{source}_c{args.chunk_size}_{deployment}"
+run_name = f"{source}_c{args.chunk_size}_{model}"
 chunk_file = f"data/processed/chunks_{source}_{args.chunk_size}.parquet"
 chunks = pd.read_parquet(chunk_file, columns=["uid", "doc_id"])
 
@@ -47,7 +46,7 @@ if args.vectors:
     print(f"{mask.sum()} of {len(mask)} chunks kept for {args.subset}")
 
 questions = load_split("dev")
-query_vectors, _tokens = embed(client(), deployment, questions.question.tolist())
+query_vectors, _tokens = embed_many(client(), model, questions.question.tolist(), role="query")
 rows = search(parts, query_vectors, k=args.hits)
 run = {qid: doc_ids[r].tolist() for qid, r in zip(questions.question_id, rows, strict=True)}
 
@@ -59,7 +58,8 @@ commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=
 settings = {
     "step": args.step.upper(),
     "method": "dense, exact cosine search",
-    "model": deployment,
+    "provider": PROVIDER,
+    "model": model,
     "subset": args.subset,
     "vectors": source,
     "chunk_size": args.chunk_size,

@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "cohere>=7.3.2",
     "datasets>=5.2.0",
     "duckdb>=2.0.1",
     "numpy>=2.5.5",

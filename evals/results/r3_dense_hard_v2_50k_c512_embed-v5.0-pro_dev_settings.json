@@ -1,0 +1,14 @@
+{
+  "step": "R3",
+  "method": "dense, exact cosine search",
+  "provider": "cohere",
+  "model": "embed-v5.0-pro",
+  "subset": "hard_v2_50k",
+  "vectors": "hard_v2_50k",
+  "chunk_size": 512,
+  "chunk_prefix": "title",
+  "hits": 200,
+  "split": "dev",
+  "questions": 235,
+  "commit": "e49e157"
+}

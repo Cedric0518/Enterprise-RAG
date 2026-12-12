@@ -1,0 +1,15 @@
+{
+  "step": "R4",
+  "db": "pinecone",
+  "model": "embed-v5.0-pro",
+  "subset": "hard_v2_50k",
+  "chunk_size": 512,
+  "hits": 200,
+  "ef_search": null,
+  "overlap_with_exact": 0.9887,
+  "latency_ms_p50": 42.0,
+  "latency_ms_p95": 84.5,
+  "split": "dev",
+  "questions": 235,
+  "commit": "8b8d669"
+}

@@ -1,0 +1,15 @@
+{
+  "step": "R4",
+  "db": "pgvector",
+  "model": "embed-v5.0-pro",
+  "subset": "hard_v2_50k",
+  "chunk_size": 512,
+  "hits": 200,
+  "ef_search": 200,
+  "overlap_with_exact": 0.9404,
+  "latency_ms_p50": 9.8,
+  "latency_ms_p95": 33.9,
+  "split": "dev",
+  "questions": 235,
+  "commit": "b0ba8dd"
+}

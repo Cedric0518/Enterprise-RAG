@@ -19,11 +19,12 @@ from enterprise_rag.metrics import dedupe
 OUT = Path("evals/results")
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--db", choices=["pgvector"], required=True, help="vector database to query")
+parser.add_argument("--db", choices=["pgvector", "pinecone"], required=True, help="database")
 parser.add_argument("--subset", default="hard_v2_50k", help="name used in the chunk file")
 parser.add_argument("--chunk-size", type=int, default=512, help="token budget of the chunks")
 parser.add_argument("--hits", type=int, default=200, help="chunks fetched before deduplication")
 parser.add_argument("--ef-search", type=int, default=400, help="pgvector: search-time candidates")
+parser.add_argument("--index", default="enterprise-rag", help="pinecone: index name")
 parser.add_argument("--step", default="r4", help="plan step, used in the result file names")
 args = parser.parse_args()
 
@@ -52,6 +53,18 @@ if args.db == "pgvector":
         rows = con.execute(sql, (HalfVector(vector), args.hits)).fetchall()
         return [row[0] for row in rows]
 
+elif args.db == "pinecone":
+    from pinecone import Pinecone
+
+    index = Pinecone(api_key=os.environ["PINECONE_API_KEY"]).Index(args.index)
+    read_units = []
+
+    def query(vector: np.ndarray) -> list[int]:
+        response = index.query(vector=vector.tolist(), top_k=args.hits)
+        if response.usage is not None:
+            read_units.append(response.usage.read_units)
+        return [int(match.id) for match in response.matches]
+
 
 query(query_vectors[0])  # warm-up: the first query also loads the index into memory
 found, latencies = [], []
@@ -69,6 +82,8 @@ summary = summarize(scores)
 print(summary)
 print(f"overlap with exact top {args.hits}: {overlap:.3f}; fewest results returned: {fewest}")
 print(f"latency per query: median {p50:.1f} ms, 95th percentile {p95:.1f} ms")
+if args.db == "pinecone":
+    print(f"read units: {sum(read_units)} for {len(read_units)} queries")
 
 commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
 settings = {

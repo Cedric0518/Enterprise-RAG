@@ -1,6 +1,7 @@
 {
   "step": "R3",
   "method": "dense, exact cosine search",
+  "provider": "azure",
   "model": "text-embedding-3-small",
   "subset": "hard_v2_50k",
   "vectors": "all",
@@ -9,5 +10,5 @@
   "hits": 200,
   "split": "dev",
   "questions": 235,
-  "commit": "6cfd718"
+  "commit": "38eb732"
 }

@@ -1,0 +1,16 @@
+{
+  "step": "R5",
+  "method": "reciprocal rank fusion",
+  "runs": [
+    "evals/results/r3_bm25_hard_v2_50k_dev_run.json",
+    "evals/results/r3_dense_hard_v2_50k_c512_embed-v5.0-pro_dev_run.json"
+  ],
+  "weights": [
+    1.0,
+    1.0
+  ],
+  "k": 60,
+  "split": "dev",
+  "questions": 235,
+  "commit": "ae796ae"
+}

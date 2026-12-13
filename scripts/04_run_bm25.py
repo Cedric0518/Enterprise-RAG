@@ -9,6 +9,7 @@ import tantivy
 
 from enterprise_rag.data import load_split
 from enterprise_rag.evaluate import score_run, summarize
+from enterprise_rag.metrics import dedupe
 
 OUT = Path("evals/results")
 TOP_K = 50
@@ -53,3 +54,6 @@ OUT.mkdir(parents=True, exist_ok=True)
 scores.to_csv(OUT / f"{name}_scores.csv", index=False)
 summary.to_csv(OUT / f"{name}_summary.csv")
 (OUT / f"{name}_settings.json").write_text(json.dumps(settings, indent=2) + "\n")
+
+ranking = {qid: dedupe(docs)[:50] for qid, docs in run.items()}
+(OUT / f"{name}_run.json").write_text(json.dumps(ranking) + "\n")

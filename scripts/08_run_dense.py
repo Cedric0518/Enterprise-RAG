@@ -22,6 +22,7 @@ parser.add_argument("--chunk-size", type=int, default=512, help="token budget of
 parser.add_argument("--step", default="r3", help="plan step, used in the result file names")
 parser.add_argument("--hits", type=int, default=200, help="chunks fetched before deduplication")
 parser.add_argument("--vectors", help="reuse this run's vectors (e.g. all), keeping --subset docs")
+parser.add_argument("--split", default="dev", choices=["dev", "test"], help="question split")
 args = parser.parse_args()
 
 model = model_name()
@@ -46,7 +47,7 @@ if args.vectors:
     run_name = f"{args.subset}_from_{run_name}"
     print(f"{mask.sum()} of {len(mask)} chunks kept for {args.subset}")
 
-questions = load_split("dev")
+questions = load_split(args.split)
 query_vectors, _tokens = embed_many(client(), model, questions.question.tolist(), role="query")
 rows = search(parts, query_vectors, k=args.hits)
 run = {qid: doc_ids[r].tolist() for qid, r in zip(questions.question_id, rows, strict=True)}
@@ -66,7 +67,7 @@ settings = {
     "chunk_size": args.chunk_size,
     "chunk_prefix": "title",
     "hits": args.hits,
-    "split": "dev",
+    "split": args.split,
     "questions": len(questions),
     "commit": commit.stdout.strip(),
 }

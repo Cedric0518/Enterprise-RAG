@@ -36,10 +36,11 @@ parser.add_argument("--max-doc-tokens", type=int, default=4000, help="longer doc
 parser.add_argument("--concurrency", type=int, default=8, help="Jev calls in flight at once")
 parser.add_argument("--limit", type=int, help="only the first N questions, to try things out")
 parser.add_argument("--step", default="r6", help="plan step, used in the result file names")
+parser.add_argument("--split", default="dev", choices=["dev", "test"], help="question split")
 args = parser.parse_args()
 
 model = args.model or DEFAULT_MODEL[args.reranker]
-questions = load_split("dev")
+questions = load_split(args.split)
 if args.limit:
     questions = questions.head(args.limit)
 first_stage = json.loads(Path(args.candidates).read_text())
@@ -120,7 +121,7 @@ settings = {
     "latency_ms_per_question_p95": p95,
     "tokens_scored_now_estimate": scored_tokens,
     "cost_usd_now_estimate": round(scored_tokens / 1e6 * PRICE_PER_MILLION[args.reranker], 2),
-    "split": "dev",
+    "split": args.split,
     "questions": len(questions),
     "commit": commit.stdout.strip(),
 }
@@ -128,10 +129,9 @@ print(json.dumps({k: v for k, v in settings.items() if "now" in k or "latency" i
 if args.limit:
     raise SystemExit("Trial run (--limit): nothing saved in evals/results.")
 
-name = f"{args.step}_rerank_{args.reranker}_{args.name}_top{args.depth}_dev"
+name = f"{args.step}_rerank_{args.reranker}_{args.name}_top{args.depth}_{args.split}"
 OUT.mkdir(parents=True, exist_ok=True)
 scores.to_csv(OUT / f"{name}_scores.csv", index=False)
 summary.to_csv(OUT / f"{name}_summary.csv")
 (OUT / f"{name}_settings.json").write_text(json.dumps(settings, indent=2) + "\n")
 (OUT / f"{name}_run.json").write_text(json.dumps(reranked) + "\n")
-

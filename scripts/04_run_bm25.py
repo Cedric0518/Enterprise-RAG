@@ -18,14 +18,15 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--index", default="bm25", help="folder name under data/indexes")
 parser.add_argument("--step", default="r1", help="plan step, used in the result file names")
 parser.add_argument("--hits", type=int, default=TOP_K, help="results fetched before deduplication")
+parser.add_argument("--split", default="dev", choices=["dev", "test"], help="question split")
 args = parser.parse_args()
-name = f"{args.step}_{args.index}_dev"
+name = f"{args.step}_{args.index}_{args.split}"
 
 index = tantivy.Index.open(str(Path("data/indexes") / args.index))
 searcher = index.searcher()
 if searcher.num_docs == 0:
     raise SystemExit(f"index {args.index} is empty, build it first")
-questions = load_split("dev")
+questions = load_split(args.split)
 
 run = {}
 for q in questions.itertuples():
@@ -46,7 +47,7 @@ settings = {
     "fields": ["title", "content"],
     "top_k": TOP_K,
     "hits": args.hits,
-    "split": "dev",
+    "split": args.split,
     "questions": len(questions),
     "commit": commit.stdout.strip(),
 }

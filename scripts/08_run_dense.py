@@ -71,7 +71,7 @@ settings = {
     "questions": len(questions),
     "commit": commit.stdout.strip(),
 }
-name = f"{args.step}_dense_{run_name}_dev"
+name = f"{args.step}_dense_{run_name}_{args.split}"
 OUT.mkdir(parents=True, exist_ok=True)
 scores.to_csv(OUT / f"{name}_scores.csv", index=False)
 summary.to_csv(OUT / f"{name}_summary.csv")

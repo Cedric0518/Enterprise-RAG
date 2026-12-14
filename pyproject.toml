@@ -21,6 +21,7 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "tantivy>=0.27.0",
     "tiktoken>=0.14.0",
+    "typesafe-sdk>=0.7.6",
 ]
 
 [project.scripts]

@@ -1,6 +1,6 @@
 # 0012. Reranking: Cohere Rerank 5 Pro over the top 50 of Cohere Embed 5
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-14
 
 ## Context
@@ -71,6 +71,24 @@ Where Jev could sit in a RAG pipeline, and why R6 measures it as a reranker:
 - The refusal threshold in G1 is built on Cohere Rerank scores first; Jev stays a candidate for that
   gate and for the citation check, where its role is a yes/no decision rather than an order.
 - The configuration is run once on the test questions before the project's conclusions, as planned.
+
+## Check on the test questions
+
+The 250 test questions had not been used before. The configuration above was run on them once
+(235 with an expected document), after a reading rule was written in the R6 issue: the dev
+conclusions hold if the order BM25 < Cohere Embed 5 < Cohere Embed 5 + Rerank 5 holds at recall@10,
+and if the final recall@10 is within 0.05 of dev.
+
+| recall@10 | Dev | Test |
+|---|---|---|
+| BM25 | 0.662 | 0.613 |
+| Cohere Embed 5 Pro | 0.763 | 0.756 |
+| Cohere Embed 5 Pro + Cohere Rerank 5 Pro | 0.868 | 0.885 |
+
+Both conditions hold: the order is the same and the final recall@10 is 0.017 above dev. On test,
+recall@50 of the first stage is 0.900 and reranking brings recall@10 to 1.5 points of it; semantic
+questions reach 0.810. Completeness questions stay low (0.344 at recall@10, 0.491 at recall@50):
+their expected documents are mostly missing from the candidates, a first-stage limit.
 
 ## Consequences
 

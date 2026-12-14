@@ -28,19 +28,27 @@ for path in args.caches:
         for doc in first_stage[q.question_id][: args.depth]:
             score = cache.scores[q.question_id, doc]
             rows.append(
-                {"reranker": Path(path).stem, "question_id": q.question_id, "score": score,
-                 "expected": doc in expected}
+                {
+                    "reranker": Path(path).stem,
+                    "question_id": q.question_id,
+                    "score": score,
+                    "expected": doc in expected,
+                }
             )
 pairs = pd.DataFrame(rows)
 pairs["bucket"] = (pairs.score.clip(upper=0.999) * 10).astype(int) / 10
 
-calibration = pairs.groupby(["reranker", "bucket"]).agg(
-    documents=("expected", "size"), share_expected=("expected", "mean")
-).round(3)
+calibration = (
+    pairs.groupby(["reranker", "bucket"])
+    .agg(documents=("expected", "size"), share_expected=("expected", "mean"))
+    .round(3)
+)
 print(calibration.to_string())
 
 # Can the best score of a question tell whether its answer is among the candidates? (G1 refusal)
-best = pairs.groupby(["reranker", "question_id"]).agg(best=("score", "max"), found=("expected", "any"))
+best = pairs.groupby(["reranker", "question_id"]).agg(
+    best=("score", "max"), found=("expected", "any")
+)
 separation = best.groupby(["reranker", "found"]).best.median().unstack().round(3)
 separation.columns = ["answer_not_in_candidates", "answer_in_candidates"]
 print(separation)

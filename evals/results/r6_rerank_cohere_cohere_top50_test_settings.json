@@ -1,0 +1,19 @@
+{
+  "step": "R6",
+  "method": "rerank",
+  "reranker": "cohere",
+  "model": "rerank-v5.0-pro",
+  "candidates": "evals/results/r6_dense_hard_v2_50k_c512_embed-v5.0-pro_test_run.json",
+  "depth": 50,
+  "max_doc_tokens": 4000,
+  "documents_cut": 100,
+  "concurrency": null,
+  "questions_scored_now": 235,
+  "latency_ms_per_question_p50": 501.6,
+  "latency_ms_per_question_p95": 650.9,
+  "tokens_scored_now_estimate": 18188132,
+  "cost_usd_now_estimate": 0.91,
+  "split": "test",
+  "questions": 235,
+  "commit": "f1d43f4"
+}

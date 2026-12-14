@@ -1,0 +1,10 @@
+,recall@5,recall@10,recall@50,rr@10,n
+basic,0.655,0.701,0.805,0.564,87
+completeness,0.173,0.271,0.4,0.433,10
+conflicting_info,0.85,0.85,1.0,0.933,10
+constrained,0.767,0.8,0.867,0.778,15
+intra_document_reasoning,0.95,0.95,1.0,0.917,20
+miscellaneous,0.9,0.9,0.9,0.725,10
+project_related,0.503,0.646,0.952,0.898,20
+semantic,0.254,0.302,0.476,0.2,63
+ALL,0.565,0.613,0.745,0.555,235

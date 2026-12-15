@@ -1,5 +1,6 @@
 """Data access for the project: one place for paths and loading."""
 
+from collections.abc import Iterable
 from pathlib import Path
 
 import duckdb
@@ -15,6 +16,18 @@ def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
     con.sql(f"CREATE VIEW docs AS SELECT * FROM read_parquet('{CORPUS.as_posix()}')")
     return con
+
+
+def load_documents(doc_ids: Iterable[str]) -> dict[str, tuple[str, str]]:
+    """Title and raw content of the given documents (one copy of a duplicated doc_id)."""
+    wanted = pd.DataFrame({"doc_id": sorted(set(doc_ids))})
+    con = connect()
+    con.register("wanted", wanted)
+    rows = con.sql(
+        "SELECT doc_id, any_value(title) AS title, any_value(content) AS content "
+        "FROM docs JOIN wanted USING (doc_id) GROUP BY doc_id"
+    ).df()
+    return {r.doc_id: (r.title, r.content) for r in rows.itertuples()}
 
 
 def load_questions() -> pd.DataFrame:

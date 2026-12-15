@@ -1,0 +1,2597 @@
+{
+  "aggregate_stats": {
+    "total_questions": 250,
+    "completed_questions": 250,
+    "skipped_rows": 0,
+    "num_corrected_questions": 0,
+    "average_correctness_pct": 79.2,
+    "average_completeness_pct": 81.26,
+    "combined_correctness_completeness_score": 72.79,
+    "average_recall_pct": 86.84,
+    "average_invalid_extra_docs": 8.74
+  },
+  "question_type_stats": {
+    "basic": {
+      "count": 88,
+      "average_correctness_pct": 88.64,
+      "average_completeness_pct": 88.73,
+      "combined_correctness_completeness_score": 84.28,
+      "average_recall_pct": 95.45,
+      "average_invalid_extra_docs": 9.05
+    },
+    "semantic": {
+      "count": 62,
+      "average_correctness_pct": 67.74,
+      "average_completeness_pct": 64.62,
+      "combined_correctness_completeness_score": 59.13,
+      "average_recall_pct": 70.97,
+      "average_invalid_extra_docs": 9.29
+    },
+    "intra_document_reasoning": {
+      "count": 20,
+      "average_correctness_pct": 85.0,
+      "average_completeness_pct": 90.83,
+      "combined_correctness_completeness_score": 78.33,
+      "average_recall_pct": 100.0,
+      "average_invalid_extra_docs": 9.0
+    },
+    "project_related": {
+      "count": 20,
+      "average_correctness_pct": 40.0,
+      "average_completeness_pct": 69.65,
+      "combined_correctness_completeness_score": 28.8,
+      "average_recall_pct": 75.76,
+      "average_invalid_extra_docs": 7.05
+    },
+    "constrained": {
+      "count": 15,
+      "average_correctness_pct": 93.33,
+      "average_completeness_pct": 95.25,
+      "combined_correctness_completeness_score": 89.54,
+      "average_recall_pct": 96.67,
+      "average_invalid_extra_docs": 8.67
+    },
+    "conflicting_info": {
+      "count": 10,
+      "average_correctness_pct": 90.0,
+      "average_completeness_pct": 89.65,
+      "combined_correctness_completeness_score": 85.65,
+      "average_recall_pct": 90.0,
+      "average_invalid_extra_docs": 8.2
+    },
+    "completeness": {
+      "count": 10,
+      "average_correctness_pct": 60.0,
+      "average_completeness_pct": 69.81,
+      "combined_correctness_completeness_score": 50.57,
+      "average_recall_pct": 74.25,
+      "average_invalid_extra_docs": 5.8
+    },
+    "miscellaneous": {
+      "count": 10,
+      "average_correctness_pct": 100.0,
+      "average_completeness_pct": 86.67,
+      "combined_correctness_completeness_score": 86.67,
+      "average_recall_pct": 100.0,
+      "average_invalid_extra_docs": 9.0
+    },
+    "high_level": {
+      "count": 5,
+      "average_correctness_pct": 80.0,
+      "average_completeness_pct": 80.0,
+      "combined_correctness_completeness_score": 80.0,
+      "average_recall_pct": 0.0,
+      "average_invalid_extra_docs": 0.0
+    },
+    "info_not_found": {
+      "count": 10,
+      "average_correctness_pct": 100.0,
+      "average_completeness_pct": 100.0,
+      "combined_correctness_completeness_score": 100.0,
+      "average_recall_pct": 0.0,
+      "average_invalid_extra_docs": 0.0
+    }
+  },
+  "questions": [
+    {
+      "question_id": "qst_0001",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It states the same default limits as the gold answer: 10 MiB per file and 50 MiB total per request, with only additional non-conflicting details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0003",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches all six acceptance criteria in the gold answer, including the required tokens, feature-flagged implementation, accessibility thresholds, visual regression checks, Figma updates, and rollout sequence.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0005",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer on the failover order, RPO/RTO targets, and the 4-hour pre-approved emergency limit for shifting traffic to the US.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0007",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the baseline and optimized averages (2.7 to 1.9) and the stated change of a 0.8-point decrease.",
+      "completeness_pct": 66.67,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0010",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s core mechanism\u2014deterministic cohort keys from stage-level signals with short-lived aggregates, then a route\u00d7stage alert matrix that attributes SLO issues to top-k likely stages to reduce noise and speed RCA\u2014and its extra details do not conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0011",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's key fact that the Telemetry-Driven Runbook Author (Redwood) certification is valid for 18 months, with only harmless extra detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0012",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer's root cause: a firmware 1.2.3 bug on edge-sw-7 causing incorrect proxy-ARP under high multicast load, leading to ARP replies for VPN IPs, duplicate IP conflicts, and routing blackholes.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0013",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer\u2019s two-stage rotation process, key timings, safe cutover steps, and rollback action, while only adding extra compatible operational detail.",
+      "completeness_pct": 90.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0016",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer concludes the default contractor access duration is 90 days, which conflicts with the gold answer's 30-day default expiration.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0017",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's tiered service credit percentages and uptime bands exactly, with only additional non-conflicting context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0019",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the UBB-Edge v2 was mistakenly set to Gateway (NAT) instead of bridge/passthrough, with NAT/MASQUERADE causing source IP rewriting.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0020",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "It correctly says `max_tokens: null` is treated as unset/default, but it fails to state that omitting `max_tokens` also uses model defaults, which is the key comparison asked.",
+      "completeness_pct": 66.67,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0023",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer lists the same required review roles and names as the gold answer, with only added descriptive context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0024",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer exactly: the default expiry is 30 days and extensions require manager approval.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0025",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer exactly: escalation occurs when P95 latency is above 2000 ms for 10 minutes.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0026",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that rollback restoration is typically tens of minutes with snapshots, depending on snapshot method and database size, and adds only non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0027",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating Redwood would send the initial Severity 1 incident summary within 4 hours, and the extra 72-hour detail does not conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0028",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "It includes the main commands, but it conflicts with the gold answer by calling GPG-signing optional when the gold says a signed tag was required for this release.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0029",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s cause: Okta policy pol-2026-02-27-7 wrongly enforced device trust on /Services/NonInteractive service accounts, revoking refresh tokens and causing 400 invalid_grant errors.",
+      "completeness_pct": 80.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0030",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the beta is gated to Dedicated and Hosted customers, with opt-in for selected customers.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0031",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "It gives the correct procedure and verification command but contradicts the gold answer by saying some aggregated telemetry may still leave the VPC in local-only mode.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0032",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's target of fewer than 1 GPU OOM per 10 million tokens in stress tests.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0033",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating the required minimum audit log retention was 400 days and noting the preference for immutability.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0037",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate conflicts with the gold by denying a single identified cause and emphasizing multiple unrelated incidents, while the gold specifically attributes the spike to API gateway backpressure plus hedged retries, runtime thread/process exhaustion, and a prefetch.window_size increase.",
+      "completeness_pct": 25.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0039",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the three acceptance gates and their criteria from the gold answer without conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0041",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that cross-region failover is off by default and only happens if the customer explicitly enables cross-region fallback.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0042",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key facts: Ethan Lee came from a Hacker News self-serve lead, was building a paid plugin marketplace for hobbyist game developers, and wanted a stable SvelteKit-pluggable integration with low-latency chat and embeddings over about 200 documents.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0043",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate describes a different incident with conflicting cause and mitigation details (short-sequence token-bucket burst and cache sizing/prefix caching) instead of the gold answer\u2019s long-context tenant-32 burst, kernel fallback churn, and dedicated aux-pool isolation.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0045",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core estimate of about 120 GB compressed for the 12-month prod-us-east structured audit export and does not conflict with any details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0046",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key fact that Redwood proposed a 5-business-day turnaround for the operational runbook, and the extra details do not conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0052",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s sampling policy exactly: high always, medium at 1%, and low adaptive/rate-limited with burst tokens.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0056",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the suspected change was lowering the MTU to 1400 on lb-us-east-1, and the extra details do not conflict.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0057",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer exactly by identifying HTTP 200 OK as the unexpected status instead of 206 Partial Content.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0061",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's core point that an overlay spinner placed over the button content was chosen to prevent size/layout shifts, despite adding extra document-specific detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0065",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate gives the same support-shared internal start and mitigation times as the gold answer: about 16:09 UTC and 16:34 UTC.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0066",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's key point that the p95 latency target for the product Q&A widget was under 200 ms.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0067",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key findings that column compression improved glanceability on 40+ column datasets and that discoverability was poor, requiring a subtle persistent header affordance with better tooltip wording.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0068",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It states the correct default grace-window wait times\u201410ms for Dedicated and 5ms for Hosted\u2014and does not conflict with the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0069",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the hosted-small target pool size was 4,200 slots, with only extra non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0070",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key timing guidance: usually within 5 minutes, sometimes up to 15 minutes, and contact support if it takes more than 30 minutes.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0076",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the 403 was caused by no RBAC role resolution due to Okta sending integer group IDs while role mapping expected string IDs, leading to missing role mappings.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0077",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate gives the same three-step handshake sequence as the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0079",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer includes the same core mitigation for Fortis Health\u201410% reserved burst during peak windows and enabling KV prefix caching on the main inference route\u2014and does not conflict with the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0082",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s cause: a networking flake in one region due to route table asymmetry, with slower KV cache warming during autoscale reshuffling contributing to the impact.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0083",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer's core cause and mechanism: missing owner_id propagation on hosted-overflow records in run-45 led a faulty allocation fallback to redistribute an org-level promo credit as positive child-account charges instead of applying it to the paying parent account.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0086",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core cause and mechanism: a legacy Apple Silicon-incompatible/not properly notarized VPN kext interferes with early network initialization so DEP check-in works but MDM profile/SSO certificate installation stalls.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0091",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It gives the same recommended interval of 6\u201312 months for per-tenant KEKs and includes the automated DEK rewraps during low-traffic windows, matching the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0094",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by recommending enabling the emergency-compact policy set and using POST /v1/admin/policies/compact with reason \"latency_immediate\", with only additional non-conflicting details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0096",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the vendor treats the Okta SCIM deactivation as a soft deprovision with a 14-day billable grace period and that only a manual/escalated hard revoke can end billing sooner.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0097",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating oversized seeds are deterministically reduced to 64 bits with siphash64 and the original seed is stored in `compat_metadata.seed_raw`.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0098",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on per-tenant KMS-wrapped salt, HMAC-SHA256 pseudonymization, 16-byte base64 truncation, and within-tenant but not cross-tenant correlation.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0099",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the core mitigation: an MTU clamp to 1500 on the load balancer frontends for the gen-infer VIPs, reducing retransmits, with no conflict to the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0102",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's p-value threshold and the 500/100 requests-per-slice sample size guidance, with only extra non-conflicting details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0105",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate gives the same proposed tier-independent TTM targets as the gold answer, with matching quantities, and its extra context does not contradict that proposal.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0109",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer exactly: the threshold was under 100 ms p95 latency for short prompts.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0110",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on the 1%\u21925%\u219220% ramp, 30-minute windows, and 5-minute health checks, with only additional non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0113",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold rollout phases, durations, traffic percentages, and final deprecation/archive step, with only additional non-conflicting context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0114",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating that anything tied back to a patient should be treated as PHI and listing the same examples: name, DOB, MRN, invoice numbers, and full addresses.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0116",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key detail that some environments retain logs for 90 days and that this is considered a risk.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0118",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold playbook\u2019s core pipeline\u2014sampling production traffic, clustering normalized workload signatures, profiling representative clusters with ~10k replays and latency/cost metrics, deriving buffered per-cluster SLOs and error targets, attaching cost-sensitivity/fallback guidance, and publishing dashboards/alerts\u2014without conflicting quantities.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0119",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that must-audit admin actions fall back to the WAL when memory is full and fail closed with HTTP 503 if the WAL is unavailable or at capacity.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0121",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer identifies a different benchmark and date (Apr 29, 2027) instead of the gold answer\u2019s due date of 2026-12-08.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0123",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It ultimately gives the same requested proof-of-concept duration as the gold answer: 72 hours (3 days).",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0125",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It states the same formula and default weights as the gold answer, with only additional non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0126",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's key point that the self-serve/PLG quickstart typically reaches first response token in 15\u201330 minutes, with only additional non-conflicting context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0127",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches all four rollout stages and timing in the gold answer, with only an extra non-conflicting note.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0128",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "It includes the correct 09:00\u201316:00 local weekday window and freeze restriction, but it also contradicts the gold answer by claiming there is no single company-wide answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0129",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating the temporary workaround was an SCCM task-sequence wrapper that forces LANG and LC_COLLATE to en_US.UTF-8 before the provisioning script runs.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0133",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate states the same three PR smoke-check thresholds with matching quantities and equivalent pass/fail logic, and the extra nightly details do not conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0136",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that support temporarily mitigated the truncation by pinning Slateware's traffic/routing to a more stable edge pool to avoid edge proxy handoffs, and the extra detail does not conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0139",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating the false-positive rate threshold for suggested review comments was below 8%.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0140",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key fact that the safeguard was a minimum cache TTL of 100ms added to prevent cold-start storms after deploys.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0142",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer's hosted and dedicated uptime and latency targets exactly, with only non-conflicting additional context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0143",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by proposing lowering affected hosts' NIC MTU to 1500, starting with gpu-node-12/13, and restarting/retesting RDMA to mitigate jumbo-frame/MTU-related drops.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0144",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer conflicts with the gold answer by denying the reported figure and giving different metrics instead of the approximately 8% median latency improvement.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0145",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by identifying Kyoto Logistics' preferred document as a one-page LOA instead of a full purchase order, with only additional non-conflicting context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0146",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer\u2019s two key changes\u2014inline opportunistic freelist defragmentation with larger coalesces deferred to background, and bounded LRU-based hot-prefix pinning to keep top-N prefixes resident\u2014without conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0149",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate does not give the definitive correct opening time from the gold answer and instead says the date is uncertain.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0153",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that `.golangci.yml` was changed to exclude test package directories from the gocritic `param-type` rule so CI would pass.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0156",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s thresholds exactly: green < 0.6, amber 0.6\u20130.8, and red > 0.8.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0157",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer exactly matches the corrective journal number in the gold answer.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0160",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It identifies the same PR and the same core changes\u2014INT8 weight prepacking plus fused smoothquant scaling inside the GEMM kernel to avoid intermediate tensors and improve memory/latency\u2014with no conflict with the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0162",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's core cause and mechanism: a race between shard reassignment and policy hot-reload led to a stale credit pointer validated only by shard ID, causing wrong-tenant burst credits and a brief incorrect \"allow\" fast-path result.",
+      "completeness_pct": 80.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0165",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s key condition and timing: a 6-week gated review requiring latency improvement and >20% incident reduction, with Finance approving the hire for Q4 if thresholds are met.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0167",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key detail that the added option was `allow_dind` in `.github/ci-config.yml` used to explicitly allow Docker-in-Docker.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0168",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer exactly on both the HTTP method and endpoint.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0169",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that Maya Patel is responsible for latency regression signoff, with only minor wording differences and extra non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0172",
+      "corrected": false,
+      "question_type": "basic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer exactly on the key header value (`x-client-type: \"web-prod\"`) and correctly explains that it missed both `web` and `internal` predicates, causing fallthrough routing.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0176",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate does not give the gold answer's definite opening date of Monday, 2026-04-06 at 09:00 UTC and instead says the date is uncertain with conflicting alternatives.",
+      "completeness_pct": 66.67,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0177",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s key terms exactly: 30% off for the first 12 months and 15% rev-share for the first two quarters after go-live, then 8% thereafter unless renewed via executive review.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0178",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating the default threshold is 0.92 and that it is the fraction of microbenchmark runs that must pass before stepping down from the safest numeric mode.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0179",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's core cause and effects: heartbeat lag made the residency stamp stale, NAT/DNS rebinds plus EU auth issues triggered fallback to a nearest-healthy bucket that included ap-southeast, adding ~220ms and causing ingestion timeouts.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0185",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate includes the gold answer\u2019s 40/40/20 plus ~10% burst pool, but it first gives a conflicting 45/35/20 recommendation that could mislead the user about the actual recommended split.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0186",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate primarily answers with a different setup and TTLs (Redis 24h/7d) instead of the gold answer\u2019s per-customer LRU Redis store plus S3 with a 30-day TTL, so it leads to a conflicting conclusion.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0187",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer on the key actions: revert up to 75% of traffic to the last-known-good model, open a pre-filled incident, and notify on-call via PagerDuty and the Console alerting channel.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0192",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It correctly identifies dynamic scratch reuse via a runtime scratch manager with lifetime-tagged temp-buffer reuse across operators in the same execution frame, matching the gold answer; the extra kernel-selector details do not contradict that core change.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0193",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by identifying Monica Patel as the standby ops backstop/backup during the Dec 21 hands-on lab to handle escalations.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0194",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's core cause and effect: stale token-broker/identity-proxy scope mapping caused the service identity's exchanged token to miss `admin:impersonate`/`admin:users`, leading to 403 insufficient-scope while the human token still worked.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0196",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's key facts: ~1.8\u00d7 speedup on A100 batch=1 and ~+0.6 perplexity quality hit on a small story-prompt sample.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0198",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the eu-west gateway added an explicit SSE terminal event (`event: end` / `data: [DONE]`) before flushing/draining the final chunk during handoff, with only extra non-conflicting details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0202",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer exactly matches the gold answer's date for when procurement first communicated the spending freeze.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0203",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core workflow and specifics: Jira-triggered orchestration, Jira/Confluence/Slack provisioning, approver-gated access, 30-day TTL with simple extension, and encrypted S3 audit archiving on teardown.",
+      "completeness_pct": 88.89,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0204",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate identifies a different account and omits the core immediate actions in the gold answer, including the 2-week Hosted API POC, prompt parity testing, sample chat upload, and the specific dated deliverables.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0205",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate includes the same core fields and meanings as the gold answer for streaming/tool-call support, soft vs enforced token ceilings, and output format guarantees, with only additional non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0206",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate contradicts the gold answer by saying no such thread exists and fails to report the promised reranking p95 of \u2264310 ms.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0209",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate matches the <250 ms target but gives 20 concurrent users instead of the gold answer's 50 concurrent small sessions.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0210",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer\u2019s DS formula, component definitions, 0\u2013100 clamp, and action thresholds, with only extra compatible details added.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0212",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer\u2019s core design: slice-first dashboards, the same key metrics and span contract, hashed prompt references with no raw prompts, explicit KV cache warmth heuristics, and the same tiered low-noise paging thresholds and alert enrichment for fast trace-driven investigation.",
+      "completeness_pct": 92.31,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0213",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key requested plan in the gold answer: a 14-day trial with hosted/API keys and 50M free tokens, while adding non-conflicting extra details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0216",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the required cadence and timing exactly: initial update by T+10, T+30 follow-up, every 30\u201360 minutes until containment, and every 15 minutes when customer impact or uncertainty is high.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0219",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by stating the compromise was the greater of 12 months of fees paid under the order form or $1,000,000 per claim.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0221",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer exactly on the key SLA targets: 5 business days for North America/US and 10 business days for EMEA/APAC, and the extra context does not conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0231",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate does not give the promised single commitment of 12-month retention and misses/conflicts with the gold answer\u2019s default of monthly exports.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0234",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate gives a different rollout schedule and stabilization timing (1\u20135% then 25\u201350% with 12-hour doublings) instead of the gold's 10%\u219220%\u219240%\u219280%\u2192100% with at least 24 hours between each increase.",
+      "completeness_pct": 33.33,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0236",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It correctly identifies the Tenant Egress Isolation CI Simulator and matches the core purpose of sandbox network provisioning plus synthetic traffic to test egress routing, tenant isolation, and bandwidth fairness before changes land.",
+      "completeness_pct": 83.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0239",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core requirements\u2014SOC 2 Type II before moving past POC, SSO and audit logs as blockers, and security requests for SAML SSO flow plus KMS details\u2014without conflicting on any key point.",
+      "completeness_pct": 75.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0242",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer contradicts the gold answer by denying a date was given, while the gold answer specifies 2025-03-24.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0244",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that the Okta issuer change caused approval/assertion tokens and RBAC grants tied to the old issuer to fail validation/lookup, so the UI showed granted but access still returned 403.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0246",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer contradicts the gold answer by saying the storage path and upgrade handling are undocumented instead of giving `/var/lib/redwood/nccl-fingerprints` and the instruction to rotate and/or back them up during upgrades.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0247",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer refers to a different call and gives different parties, deliverables, and dates than the gold answer.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0248",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer conflicts with the gold answer by denying a single rule and naming VP/Finance-style approvals instead of the required Hiring Manager and HRBP sign-off for ~20% above midpoint.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0250",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate gives the same core answer as the gold answer: a default 15-minute window during which additional spikes are treated as the same billable overage event.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0253",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key quantities and criteria: 2,000 concurrent active agents and a p95 streaming latency target in the ~120\u2013200 ms range with <200 ms acceptance.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0254",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold on the account identity, 2-person team, browser code assistant, Vercel/CORS/API secret exposure issue, need for streaming, cost sensitivity, ~18k tokens usage, and the $200 credit plus 30-day trial request, with only harmless added detail.",
+      "completeness_pct": 83.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0255",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate answer gives a different event and conflicts on the key details, including the date, duration, and nature of the session.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0256",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It aligns on the key mitigation that an explicit model/version pin was enforced at routing time to stop pinned requests from falling back to the cheaper build, even though it describes the mechanism less specifically than the gold answer.",
+      "completeness_pct": 66.67,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0258",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s core cause chain: streaming chats plus a bulk embedding job triggered prewarm TLS churn, autoscaler scale-in worsened handshake/SYN backlog and accept-queue pressure, and disk-backed KV-cache writes increased iowait causing worker delays/evictions and gateway 502/503s.",
+      "completeness_pct": 83.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0259",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It includes the same required top-level files as the gold answer (`manifest.json`, `manifest.sig` except break-glass, and `README.txt`) and does not contradict them, though it adds extra bundle details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0263",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s key targets: 35\u201350% reduction in 99.9th percentile per-token latency for latency-sensitive traffic with aggregate throughput loss capped at about 10%.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0265",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s cause, symptoms, affected >30-day rollup/trace drill-through behavior, and 10\u201330 minute self-recovery, while only adding compatible extra detail.",
+      "completeness_pct": 80.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0266",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It identifies SessionDecorator and matches the key functions in the gold answer: automatic reauthentication and resuming via ResumeToken v2 across the SDKs.",
+      "completeness_pct": 75.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0269",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s core requirements on compact collapsible layout, top-3 ranked health issues, connectivity/liveness visuals, guarded auditable remediation actions, conservative failover cost estimate with units, narrow viewport behavior, and analytics, with only additional non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0270",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It identifies NordBank AB and matches the exception dates and conditions (us-east failover only during DR tests or eu-west degradation with payload logging disabled).",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0271",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate covers the same core process and key specifics as the gold answer, including temporary lab access setup, secure storage, custody tracking, export documentation, DHL pickup on 2026-03-22, and post-shipment record upload.",
+      "completeness_pct": 80.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0272",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's core point that the default target SLA for routine internal approvals is 72 business hours.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0275",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold on the core document, architecture, comparison UI, triage workflow, fingerprint-based grouping, and retention periods, with no conflicting details.",
+      "completeness_pct": 58.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0276",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate describes an autotuned microbatch preset system with a prober and single chosen preset, not the proposed stepped batching scheduler that uses an ordered list of batch sizes with per-step latency budgets.",
+      "completeness_pct": 40.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0280",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's retention periods exactly: 90 days hot and 1 year cold.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0281",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on the smallest configuration (Baseline Guard, 16 GPUs) and the warmup cost of about 12,000 token-hours.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0282",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate gives a different incident and root cause (autoscaling/config race) than the gold answer's edge rate-shedding and shed-handling routing behavior.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0283",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s key mitigations: a short-term KV/cache reset after retrieval, calibrated confidence-aware retrieval scoring/masking, and hallucination detectors watching for entropy drops.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0284",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the phone number and correctly identifies it as Priya Rao's contact provided by the recruiter.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0287",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate does not provide the gold thresholds and instead gives different, conflicting latency and concurrency figures from multiple possible documents.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0291",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate contradicts the gold answer by denying a formal requirement and omits the specific 3 cold-start / 5 warm-start string-equivalence approval gate.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0294",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer on the required JSON top-level array format and all required span string fields, including the nullable parent_id convention, ISO 8601 timestamps, and the flattened attributes string with the required keys.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0295",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the rollback target version and Helm revision in the gold answer, with only additional compatible detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0297",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate contradicts the gold answer by claiming no first-hour thresholds exist and fails to state the required 0.1% 5xx-rate and +10 ms p99-latency fail thresholds.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0298",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate gives 6\u201312 weeks as the answer and says no EU-specific lead time was given, which conflicts with the gold answer of about 2\u20134 weeks for an isolated EU private deployment with customer key management.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0299",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the required date, 2026-09-03, and is consistent with the staging deadline context in the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0300",
+      "corrected": false,
+      "question_type": "semantic",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate identifies a similar approach but gives a different cost ($0.0122 vs. the gold answer\u2019s $0.062 per 1k tokens), so it conflicts on a key specific quantity.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0301",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches both noisy-tenant thresholds (eviction_rate > 0.5% and 99.9th-percentile latency > 2\u00d7 baseline) and the ~45-minute SLA breach duration.",
+      "completeness_pct": 66.67,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0302",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the required items to send (Splunk HEC endpoint and token) and correctly identifies Sam for wiring the export and Kevin for the pricing quote.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0305",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": false,
+      "correctness_reasoning": "It includes the correct wrapped response and `ensure_rerank_groups(reranks)`, but it also adds an unsupported alternative normalizer (`normalize_rerank`) that conflicts with the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0307",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold on the model (rdx-13b), the key metrics (perf/W and throughput), and the signoff bundle artifacts (telemetry, SI CSVs, and BIOS snapshots), with only acceptable extra detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0310",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the attendees and the two scheduled checkpoint meetings with the same dates, and the extra role/soak-window details do not conflict.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0312",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the due date and the Confluence path exactly, with only an extra non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0313",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches both key facts: the metric was renamed to `token_emit_latency_ms` and the default full emission-span tracing rate is 0.5% of requests.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0314",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It gives the same canary start date of 2028-07-15 based on counting back 7 days from the 2028-07-22 go-live, which matches the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0315",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer by identifying the planned \"Escalation\" badge on the tenant dashboard and the 10-second default grace-window.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0318",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s job start time and scheduled full rollout date, with only harmless additional context.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0321",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on 1% deterministic sampling by tenant hash for selected tenants and correctly identifies Liam O'Connor as saying it would start by end of week.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0322",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It correctly names the config flag and the same three components from the release notes, and the extra rollout detail does not conflict with the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0325",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on all key MVP vs v1 items and quantities, with only extra non-conflicting context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0326",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches both key points: the restore runs from REGION-A to REGION-B, and the blocker was an IAM permissions tweak in the private-modules PR.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0327",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": false,
+      "correctness_reasoning": "It correctly names TGU and EU but omits the Confluence file path asked for in the query, so it misses a critical part of the answer.",
+      "completeness_pct": 50.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0329",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches both latency targets exactly: <80 ms median token latency for interactive IDE edits and <50 ms for streaming token delivery.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0330",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on both the trace job ID and the upload path, with only an extra non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0332",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": false,
+      "correctness_reasoning": "It includes the key items, but incorrectly adds extra acceptance criteria and misclassifies the accessibility checklist as both an acceptance criterion and a separate PM ask.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0338",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on the primary and secondary owners and the rollout coordination contact email and Slack channel.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0340",
+      "corrected": false,
+      "question_type": "intra_document_reasoning",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the same ticket number and request ID as the gold answer, with only additional non-conflicting context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0342",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate conflicts with the gold answer on the actual governing policy by recommending the stricter 'no plaintext DEK caching' rule unless an exception is granted, whereas the gold answer says the permitted policy is ADR-007\u2019s constrained short-lived in-memory DEK reuse.",
+      "completeness_pct": 70.0,
+      "document_recall_pct": 75.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0347",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the required prereqs from the offline bundle (cert-manager with CRDs, external-secrets, Redwood CRDs/control-plane) and says restore preflight will hard-stop, check connectivity/CRD-GVK readiness plus version/artifact/key-storage access, and report exact missing resources with remediation hints.",
+      "completeness_pct": 66.67,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0348",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer's core distinction that fallback only occurs for routing/runtime overload after gateway admission while gateway-level admission shedding returns a terminal 503, and it gives the same support guidance without conflicting on key behavior.",
+      "completeness_pct": 81.82,
+      "document_recall_pct": 75.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0350",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s core cause (retry attempts were double-counted due to missing/stable idempotency and regenerated request IDs) and the fix (end-to-end stable idempotency key, dedupe in the aggregator, guardrails, and backfill/credit), with only extra non-conflicting detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0351",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer\u2019s core diagnostics and mitigations: verify orchestrator target vs observed regional split, distinguish stale config by old configured percent, identify version skew via legacy hash/cohort behavior plus differing builds, inspect cohort key/fallback behavior, and mitigate with pause/rollback, regional canary=0 containment, resync/restart, and stable cohort keys.",
+      "completeness_pct": 81.82,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 6
+    },
+    {
+      "question_id": "qst_0352",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer\u2019s core causes\u2014100% rollout/steady-state assumptions, warm-up delay, compute-cost vs invoice comparisons, and Dedicated list-price fallback inflation\u2014and proposes the same UI and estimator fixes around explicit assumptions, price-source labeling, rollout scaling, warm-up modeling, and confidence/flagging when pricing inputs are missing.",
+      "completeness_pct": 93.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0353",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate is misaligned because it presents conflicting alternatives and contradicts the gold answer\u2019s exact enforced baseline and dedupe keys, especially by not consistently requiring kernel_set_id and severity.",
+      "completeness_pct": 57.14,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0355",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate includes substantially the same approved wording, but it misstates the escalation by omitting Michael Grant from Legal and adding different contacts, which is a core part of the query.",
+      "completeness_pct": 85.71,
+      "document_recall_pct": 66.67,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0356",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "It gives the correct incident type, owner, and Sev1 TTM/TTF (45 min, 3 business days), but it conflicts with the gold answer by saying CS generally should not quote those targets in customer updates.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0358",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core flow\u2014check token completeness/streaming metering vs cost inputs and rate card version, backfill the smallest affected hourly window, and escalate to telemetry/runtime, SRE, and FP&A\u2014despite omitting some specific thresholds and adding extra details.",
+      "completeness_pct": 25.0,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0362",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "It conflicts with the gold on core v1 timeout semantics and values (per-attempt vs full-lifecycle cap, 60s vs 30s idle timeout) and on current SDK status, especially Python being still only 'targeted' for a fix instead of already fixed in 0.18.0.",
+      "completeness_pct": 69.23,
+      "document_recall_pct": 11.11,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0363",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate captures the same root causes and remediation (purge backlog after DB maintenance despite 7-day TTL, and stale audit export allowlist omitting RBAC/API key events) and recommends the key customer-facing retention and audit evidence artifacts without conflicting with the gold answer.",
+      "completeness_pct": 45.45,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0366",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "It misses the gold answer\u2019s critical first step\u2014verifying the non-burst tenant never spilled onto burst/shared GPUs via routing/capacity attribution\u2014and it makes the SLO-gate denial code ambiguous instead of clearly giving SLO_GATED.",
+      "completeness_pct": 71.43,
+      "document_recall_pct": 66.67,
+      "invalid_extra_docs": 4
+    },
+    {
+      "question_id": "qst_0367",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "It captures the general escalation/status-page criteria and no-credit-admission approach, but it misses key gold specifics for this ticket such as the Enterprise first-response SLAs (15 min P0 / 30 min P1) and the SUP-1842-specific credits follow-up commitment ('We\u2019ll get back to you by Wednesday, Feb 11').",
+      "completeness_pct": 47.06,
+      "document_recall_pct": 66.67,
+      "invalid_extra_docs": 4
+    },
+    {
+      "question_id": "qst_0371",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate includes much of the correct mapping logic, but it is misaligned because it says the canonical event names are conflicting and unresolved instead of definitively standardizing on the gold answer\u2019s canonical set and fields.",
+      "completeness_pct": 80.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0373",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the key workflow from the gold answer: unknown is temporary, SRE is the temporary owner, a real type/subtype is required within 10 minutes, SRE+Platform Control Plane are paged if still unknown, and SLA timing starts at declaration with a 15-minute grace period before conservative unknown targets/alerts apply and are later recomputed from the original start time.",
+      "completeness_pct": 81.82,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0374",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate gets the observe-only start mode, phase timeouts, 2-hard-timeouts-to-drain, and some rollback signals right, but it introduces conflicting/incorrect thresholds for key rollback conditions (e.g. p99 regression duration/percent, heartbeat gap, and recovery timeout) versus the gold answer.",
+      "completeness_pct": 46.15,
+      "document_recall_pct": 66.67,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0378",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate covers the general intent-only suppression logic and Quartz fix, but it conflicts with the gold answer on key current quantities/rules such as the security/compliance cooldown (21d vs 30d), DNC suppression duration, and docs-intent minimum-volume window.",
+      "completeness_pct": 61.54,
+      "document_recall_pct": 75.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0379",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "It covers stop/capture, fix-forward, and backup-restore fallback, but it incorrectly suggests rollback for non-backward-compatible migrations, which conflicts with the gold answer\u2019s rule that rollback is only valid when migrations are reversible.",
+      "completeness_pct": 68.75,
+      "document_recall_pct": 62.5,
+      "invalid_extra_docs": 5
+    },
+    {
+      "question_id": "qst_0380",
+      "corrected": false,
+      "question_type": "project_related",
+      "answer_correct": false,
+      "correctness_reasoning": "It is misaligned because it does not identify the standardized header as `x-redwood-template-tags` with semicolon-separated `k=v` pairs and instead says the standard is unclear or different, despite matching the opt-in/default-off proxy behavior.",
+      "completeness_pct": 60.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0381",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s cause of oscillation\u2014noisy/false-positive reachability with overly permissive rollback/anti-flap behavior\u2014and correctly gives follow-up ticket ENG-2422 with target ship date 2026-02-07.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0383",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's core cause (a leading UTF-8 BOM causing the first comma-separated group not to match) and fix (server-side normalization stripping BOM/invisible characters before trimming/splitting).",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0387",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold on the root cause (stale role cache keyed by stable SAML session_index after IdP group sync), the mitigation (targeted session revocation and TTL reduction from 60s to 5s), and the long-term fix (cache eviction on identity-change webhooks).",
+      "completeness_pct": 87.5,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0388",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold on the core cause and fix: a race in sse-gateway after a brief TCP reset interleaving terminal end flush with heartbeats, resolved by PR 2147 making terminal emission atomic/ordered before heartbeats and adding a short resume grace/guard window.",
+      "completeness_pct": 90.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0389",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on the frontend regression in v4.3.2/PR 4521 causing a global `presets:clear` dispatch after linked sub-report save and the hotfix scoping post-save events locally to stop resetting presets.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0390",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold on the key mitigations and RCA artifacts, including the replica increase/restarts, port-range widening via DaemonSet, and the required trace, tcpdump, metrics, and impacted-tenant captures.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0393",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold on the root cause (lost tenant-specific alias override causing open-embed-default to resolve to the 1024-d model and trigger reranker timeout/error paths), the short-term mitigation (tenant pin/override to open-embed-512-v1 plus worker/batch restart), and the permanent fix (catalog alias-persistence hotfix restoring correct per-tenant alias resolution), with only extra non-conflicting detail.",
+      "completeness_pct": 88.89,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0394",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate includes the same core required audit events, the 400-day SIEM and 7-year immutable retention, and the same baseline vs break-glass read scopes, with only extra non-conflicting context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0395",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core cause\u2014signing post-compression bytes so retries with different gzip/encoding produced different HMACs despite identical JSON\u2014and the planned fix of signing a canonical pre-compression payload with a version/canonicalization header.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0396",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core causes\u2014stale legacy cache keyed to the old api_key_id plus incomplete index remapping causing 404 trace links\u2014and the immediate mitigation of flushing the legacy Redis cache and enabling a cache-bypass to read live from the index.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0398",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold on the root cause, workaround, fix, and key dates, with only harmless extra detail.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0402",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on the root cause (a stale session holding the Postgres advisory lock), the Support-guided fix (DBA terminates the locking session), and the key logs/artifacts to gather before retry or rollback, with only non-conflicting extra detail.",
+      "completeness_pct": 93.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0404",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": false,
+      "correctness_reasoning": "It is misaligned because it denies the key header from the gold answer (`X-RW-Cache-Mode: bypass`), even though it correctly states the 60% KV-cache hit-rate and 2048-token max sequence length.",
+      "completeness_pct": 85.71,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0407",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold on the root cause (Unicode normalization plus HTTP/2 edge header mutation causing raw-byte idempotency-key mismatches), the workaround (avoid non-ASCII or encode keys), and the server fix (canonicalize keys using UTF-8 NFC).",
+      "completeness_pct": 83.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0410",
+      "corrected": false,
+      "question_type": "constrained",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on both the root cause\u2014midproxy NGINX rejecting the oversized ~12KB X-User-Meta header and surfacing as an Envoy 502\u2014and the mitigation: an edge filter dropping X-User-Meta when it exceeds 4096 bytes so requests continue.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0414",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate does not give the specific conclusion for INC-9821 and instead says it cannot be tied directly, whereas the gold answer definitively says it was intermittent driver/kernel launch stalls rather than a sustained GPU OOM.",
+      "completeness_pct": 40.0,
+      "document_recall_pct": 0.0,
+      "invalid_extra_docs": 10
+    },
+    {
+      "question_id": "qst_0416",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer\u2019s latest baseline/growth/peak QPS and peak concurrent sessions, and correctly notes the earlier lower assumptions.",
+      "completeness_pct": 83.33,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0419",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "It names the same primary endpoint and the same temporary legacy alias as the gold answer, with no conflicting information.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0420",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer on the key points: the current catalog uses +$0.085/GiB with GiB-based provider-bill measurement attributed via sampled bytes, and notes the older +$0.05/1k-token estimate is outdated.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0421",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer's key facts: the default TTL is now 120 seconds and the previous default was 180 seconds.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0424",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the current token-based cutoffs exactly and correctly notes the earlier smaller buckets were superseded.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0426",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the updated PRD thresholds exactly and correctly notes the superseded earlier draft values without conflicting with the gold answer.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0428",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the updated Hosted breakpoints of 250k, 2M, and 10M monthly tokens, notes the older 100k/1M/5M values are outdated, and mentions pending final confirmation.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0429",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that no per-request flag is needed, tool-signal is automatic with tool calls, and only server config can disable it; the extra hosted-default note does not contradict the core answer.",
+      "completeness_pct": 87.5,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0430",
+      "corrected": false,
+      "question_type": "conflicting_info",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core point that Hosted is provider-managed by default but BYOK is available only for enterprise tenants in select regions as a feasibility-reviewed add-on, while older sources said Hosted did not support it.",
+      "completeness_pct": 85.71,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0431",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold procedure\u2019s core steps and specifics: freeze rollout, re-pin to a known-good tag, redeploy, validate health, do Hosted rollbacks by region order with tag locking, do Dedicated per impacted cluster with customer coordination, keep incidents open for ~30/60 minutes, and capture rollback evidence.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 8
+    },
+    {
+      "question_id": "qst_0432",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer that Jira (customer-support SUP tickets) has the most reports of \"token accounting discrepancy.\"",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 4
+    },
+    {
+      "question_id": "qst_0434",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate matches the gold answer by identifying Fintech as the top segment in Q4 2025 with 3 published customer stories, including 2 case studies and 1 one-page success story.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 4
+    },
+    {
+      "question_id": "qst_0440",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer covers the same SOP flow, controls, approvals, deployment-specific configuration, validation, communication, and ownership as the gold answer without contradicting its core requirements.",
+      "completeness_pct": 78.57,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 4
+    },
+    {
+      "question_id": "qst_0442",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the gold answer\u2019s core process, approvals, gates, deploy/canary steps, communications, and rollback/post-change requirements without material conflict.",
+      "completeness_pct": 52.17,
+      "document_recall_pct": 62.5,
+      "invalid_extra_docs": 5
+    },
+    {
+      "question_id": "qst_0444",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate is broadly similar but is missing critical required stages/gates and artifacts from the gold process\u2014especially the separate security/compliance review, quantization-profile requirements, and detailed performance/reliability gate\u2014so it does not fully match the required end-to-end process.",
+      "completeness_pct": 62.79,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0445",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate is broadly similar but omits several critical required elements from the gold answer, especially the READY_FOR_PROD readiness artifacts, multiple Private-specific rollout requirements, and some explicit rollback/fallback policy details and triggers.",
+      "completeness_pct": 75.0,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 6
+    },
+    {
+      "question_id": "qst_0446",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": true,
+      "correctness_reasoning": "It correctly answers yes and identifies Northwind Analytics as another customer reporting intermittent timeouts with JSON-schema structured output on the hosted API, without conflicting with the gold answer.",
+      "completeness_pct": 75.0,
+      "document_recall_pct": 80.0,
+      "invalid_extra_docs": 6
+    },
+    {
+      "question_id": "qst_0447",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": false,
+      "correctness_reasoning": "It covers many checklist/approval items but is missing the gold answer\u2019s core Hosted rollout procedure and required customer-communication timing/details, and it conflicts on SBOM policy by saying a missing SBOM must never ship.",
+      "completeness_pct": 54.55,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0449",
+      "corrected": false,
+      "question_type": "completeness",
+      "answer_correct": false,
+      "correctness_reasoning": "It identifies Hosted API as highest, but it conflicts with the gold answer's key counts by claiming 9 Hosted, 1 Dedicated, and 0 Private instead of 3, 2, and 1.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 50.0,
+      "invalid_extra_docs": 7
+    },
+    {
+      "question_id": "qst_0451",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that Ava proposed memes be tagged with the model version.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0452",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate correctly identifies Priya Nair (go-to-market) as the owner of the messy GTM misc assets dump, matching the gold answer.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0454",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "It gives the same scheduled professional deep-clean date, 2025-06-14, for the 4th floor office kitchen refrigerator.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0455",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that sneakers are acceptable for the first few weeks and cleats are optional, with only extra non-conflicting context added.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0457",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that large planters or wall-mounted items over 30 inches need approval and should be sent to people-ops@redwood.com with location, dimensions, weight, mounting method, and owner/maintenance details.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0459",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer exactly on the deadline date, time, and time zone, with only harmless extra context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0460",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate answer matches the agreed next steps: sending Priya a take-home assignment to return within 48 hours, followed by scheduling a panel interview.",
+      "completeness_pct": 66.67,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0465",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer that signups are due Thursday at 6:00 PM (18:00) when the Polly closes.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0468",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate exactly matches the gold answer: `kill -9 purr`.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0470",
+      "corrected": false,
+      "question_type": "miscellaneous",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the gold answer\u2019s core strategy: pin recent conversations to the same GPU/shard, use sequence-length-aware LRU eviction, and optionally offload cold KV to host memory with added latency.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": 100.0,
+      "invalid_extra_docs": 9
+    },
+    {
+      "question_id": "qst_0471",
+      "corrected": false,
+      "question_type": "high_level",
+      "answer_correct": true,
+      "correctness_reasoning": "It conveys the same core mission as the gold answer and includes a near-exact wording: making high-performance, reliable LLM inference accessible to every engineering team.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0472",
+      "corrected": false,
+      "question_type": "high_level",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the thesis that as LLMs commoditize, advantage shifts from model ownership to serving factors like latency, cost, reliability, deployment flexibility, and operational tooling.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0475",
+      "corrected": false,
+      "question_type": "high_level",
+      "answer_correct": true,
+      "correctness_reasoning": "It includes the gold answer\u2019s core dimensions\u2014latency, cost, region, and customer tier\u2014without conflicting, even though it adds extra dimensions.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0476",
+      "corrected": false,
+      "question_type": "high_level",
+      "answer_correct": true,
+      "correctness_reasoning": "It matches the core claim that Redwood differentiates through built-in reliability and graceful degradation via automatic fallbacks across compatible model variants and regions to keep apps working during capacity or outage issues.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0480",
+      "corrected": false,
+      "question_type": "high_level",
+      "answer_correct": false,
+      "correctness_reasoning": "The candidate does not provide the high-level organization list from the gold answer and instead gives a different, hedged set of team buckets that omits or conflicts with key departments like Developer experience and Go-to-market.",
+      "completeness_pct": 0.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0482",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "It clearly states the production thresholds/cutoffs are not specified in the documents and only provides related non-production benchmark numbers as context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0485",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate clearly states the query is not answerable from the documents and only provides related but explicitly non-identical examples, which matches the gold requirement.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0486",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate clearly states the query is not answerable from the documents and appropriately notes the missing computation, invoicing, regional-factor, cache-adjustment, and schema details while adding non-conflicting related context.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0493",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate clearly states the Azure query is not fully answerable from the available documents and appropriately caveats the partial information it provides.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0494",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate explicitly states the numeric TEU multipliers and their definitions are not provided in the documents, which matches the gold answer's required caveat that the query is not fully answerable.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0495",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate correctly states that the documents do not provide the preferred vendors, model SKUs, or Canada under-48-hour shipping information, which matches the gold answer's requirement to note the query is not fully answerable from available documents.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0496",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate clearly states the documents do not answer the Teams/webhook/Adaptive Cards question and caveats the rest as Slack-specific, which matches the gold requirement.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0498",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate clearly states that the exact coefficients are not provided in the available documents and only references an unavailable cost attribution document, matching the gold answer's required caveat.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0499",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "It explicitly says the documents do not provide the requested production settings or approval/change record, which matches the gold answer's required caveat that the query is not fully answerable from available documents.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    },
+    {
+      "question_id": "qst_0500",
+      "corrected": false,
+      "question_type": "info_not_found",
+      "answer_correct": true,
+      "correctness_reasoning": "The candidate clearly states that the documents do not answer the quorum, tie-break, or final authority questions and only provides related available details, which matches the gold requirement.",
+      "completeness_pct": 100.0,
+      "document_recall_pct": null,
+      "invalid_extra_docs": null
+    }
+  ]
+}

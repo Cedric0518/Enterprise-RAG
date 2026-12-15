@@ -1,0 +1,3 @@
+split,threshold,not_found,not_found_refused,answerable,answerable_refused,median_best_not_found,median_best_answerable
+dev,0.4249,10,1,240,5,0.542,0.822
+test,0.4249,10,1,240,3,0.586,0.808

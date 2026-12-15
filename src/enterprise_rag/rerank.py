@@ -2,10 +2,13 @@
 
 import asyncio
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
-from enterprise_rag.chunking import ENC
+import pandas as pd
+
+from enterprise_rag.chunking import ENC, normalize
+from enterprise_rag.data import connect
 
 JEV_INSTRUCTIONS = (
     "Decide whether the document contains information that answers the question, fully or in "
@@ -23,6 +26,24 @@ def truncate(text: str, max_tokens: int) -> tuple[str, bool]:
     if len(tokens) <= max_tokens:
         return text, False
     return ENC.decode(tokens[:max_tokens]), True
+
+
+def candidate_texts(
+    rankings: Iterable[Sequence[str]], max_tokens: int
+) -> tuple[dict[str, str], int]:
+    """Title then content of every candidate document, cut to max_tokens; also how many were cut."""
+    wanted = pd.DataFrame({"doc_id": sorted({doc for docs in rankings for doc in docs})})
+    con = connect()
+    con.register("wanted", wanted)
+    rows = con.sql(
+        "SELECT doc_id, any_value(title) AS title, any_value(content) AS content "
+        "FROM docs JOIN wanted USING (doc_id) GROUP BY doc_id"
+    ).df()
+    texts, cut = {}, 0
+    for r in rows.itertuples():
+        texts[r.doc_id], was_cut = truncate(f"{r.title}\n\n{normalize(r.content)}", max_tokens)
+        cut += was_cut
+    return texts, cut
 
 
 def order(candidates: Sequence[str], scores: Mapping[str, float]) -> list[str]:

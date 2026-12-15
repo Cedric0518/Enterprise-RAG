@@ -25,8 +25,15 @@ def load_questions() -> pd.DataFrame:
 SPLITS = ROOT / "evals" / "splits"
 
 
-def load_split(name: str) -> pd.DataFrame:
-    """Questions of a split ("dev" or "test") that have at least one expected document."""
+def load_split(name: str, answerable_only: bool = True) -> pd.DataFrame:
+    """Questions of a split ("dev" or "test").
+
+    By default only the questions with at least one expected document, the ones retrieval metrics
+    can score; answerable_only=False adds those without one (high level and info not found).
+    """
     ids = set((SPLITS / f"{name}.txt").read_text().split())
     qs = load_questions()
-    return qs[qs.question_id.isin(ids) & (qs.expected_doc_ids.str.len() > 0)]
+    keep = qs.question_id.isin(ids)
+    if answerable_only:
+        keep &= qs.expected_doc_ids.str.len() > 0
+    return qs[keep]

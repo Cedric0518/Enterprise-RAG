@@ -1,0 +1,3 @@
+judge,answers,n,incorrect_by_hand,TPR,TNR,agreement
+gpt-5.4,all,50,16,0.938,0.735,0.8
+gpt-5.4,random,30,5,1.0,0.96,0.967

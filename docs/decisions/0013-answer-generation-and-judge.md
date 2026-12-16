@@ -1,6 +1,6 @@
 # 0013. Answers by Claude Sonnet 5.5, graded by GPT-5.4 after an exam
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-15
 
 ## Context

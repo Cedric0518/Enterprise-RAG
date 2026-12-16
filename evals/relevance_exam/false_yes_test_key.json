@@ -1,0 +1,242 @@
+[
+  {
+    "n": 1,
+    "question_id": "qst_0111",
+    "doc_id": "dsid_92e7a4ab117b4ca88995cc0e3186f606",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 2,
+    "question_id": "qst_0090",
+    "doc_id": "dsid_ee5407736eed486b9883a51346d6e9b3",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 3,
+    "question_id": "qst_0303",
+    "doc_id": "dsid_054ac53694cf4bde85cfa1264d16aa8d",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 4,
+    "question_id": "qst_0050",
+    "doc_id": "dsid_3e7cf5be42d84f2880858c726b65998f",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 5,
+    "question_id": "qst_0433",
+    "doc_id": "dsid_3551e406f6084bf4a6a7f248ce0b009a",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 6,
+    "question_id": "qst_0100",
+    "doc_id": "dsid_d5585bde4d444072a28952ed282c7526",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 7,
+    "question_id": "qst_0100",
+    "doc_id": "dsid_f94ea8fc81c0429a83c9948ccb36f718",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 8,
+    "question_id": "qst_0277",
+    "doc_id": "dsid_9b02f194b0014c948be51a938c984753",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 9,
+    "question_id": "qst_0084",
+    "doc_id": "dsid_ad805a6b0b7e4ffc8bc94fb223a7b72b",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 10,
+    "question_id": "qst_0303",
+    "doc_id": "dsid_fba18b892c77426b9d68a0a74e4bfb56",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 11,
+    "question_id": "qst_0051",
+    "doc_id": "dsid_ce4d20c869004dc7bc498a34b657fc79",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 12,
+    "question_id": "qst_0433",
+    "doc_id": "dsid_312f8b8dfba74be98c892d2cebe9f068",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 13,
+    "question_id": "qst_0458",
+    "doc_id": "dsid_9c7f8d6d2f2b4f0d9c2d3f6a1b8e4a21",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 14,
+    "question_id": "qst_0050",
+    "doc_id": "dsid_f1a3e4d11e274a22b0d5e646ad0ba9f8",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 15,
+    "question_id": "qst_0208",
+    "doc_id": "dsid_1a4563b5332f41a499464ea69f92c9b0",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 16,
+    "question_id": "qst_0148",
+    "doc_id": "dsid_4f9930f0d2044e15a6a61d6ca01f312e",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 17,
+    "question_id": "qst_0006",
+    "doc_id": "dsid_92cd5838a5434ce1b7b79926879b14d6",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 18,
+    "question_id": "qst_0303",
+    "doc_id": "dsid_087f003425fe4df58da9e234ac1ecf9e",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 19,
+    "question_id": "qst_0021",
+    "doc_id": "dsid_c6eb5450194c48a8b799fdfaae740890",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 20,
+    "question_id": "qst_0051",
+    "doc_id": "dsid_c0f720443e9e4c179b473fe216e6266d",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 21,
+    "question_id": "qst_0277",
+    "doc_id": "dsid_3d9c92fc4a154f969a1754c78a53dd97",
+    "models": [
+      "nemotron"
+    ]
+  },
+  {
+    "n": 22,
+    "question_id": "qst_0134",
+    "doc_id": "dsid_138a982ca16140a89152a5109f218dd4",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 23,
+    "question_id": "qst_0050",
+    "doc_id": "dsid_9e1498cda40f4c78ba4c55b1699c6fec",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 24,
+    "question_id": "qst_0148",
+    "doc_id": "dsid_6056818260fd4c2587ccd1a6a1c58339",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 25,
+    "question_id": "qst_0100",
+    "doc_id": "dsid_1098d45972f24b0ba7ef095467ba1f04",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 26,
+    "question_id": "qst_0100",
+    "doc_id": "dsid_863feaa00cb84673a27e93d2e2c9dac9",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 27,
+    "question_id": "qst_0433",
+    "doc_id": "dsid_735a380cd7484549a91a4de35e8919f4",
+    "models": [
+      "jev"
+    ]
+  },
+  {
+    "n": 28,
+    "question_id": "qst_0184",
+    "doc_id": "dsid_57d59f35a6c74ded9200b73fa09cdb7b",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 29,
+    "question_id": "qst_0053",
+    "doc_id": "dsid_0f7de237f25e42c98c53c0924606161d",
+    "models": [
+      "gemini"
+    ]
+  },
+  {
+    "n": 30,
+    "question_id": "qst_0456",
+    "doc_id": "dsid_3721bde42abf48e5ba2c4b08ac559820",
+    "models": [
+      "jev"
+    ]
+  }
+]

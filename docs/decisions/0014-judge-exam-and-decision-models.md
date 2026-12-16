@@ -1,6 +1,6 @@
 # 0014. GPT-5.4 stays the judge; decision models only with a threshold measured on the task
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-16
 
 ## Context

@@ -1,0 +1,11 @@
+judge,question_id,hand,judge_says,picked
+gpt-5.4,qst_0367,True,False,random
+gpt-5.4,qst_0128,True,False,suspicious
+gpt-5.4,qst_0445,True,False,suspicious
+gpt-5.4,qst_0355,True,False,suspicious
+gpt-5.4,qst_0305,True,False,suspicious
+gpt-5.4,qst_0031,True,False,suspicious
+gpt-5.4,qst_0405,True,False,suspicious
+gpt-5.4,qst_0175,True,False,suspicious
+gpt-5.4,qst_0256,False,True,suspicious
+gpt-5.4,qst_0020,True,False,suspicious

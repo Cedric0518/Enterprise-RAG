@@ -148,10 +148,12 @@ for model in args.models:
                     print(f"  {n}/{len(todo)}")
     except KeyboardInterrupt:
         pool.shutdown(wait=False, cancel_futures=True)
-        raise SystemExit("Stopped. Run the same command again: it resumes where it stopped.")
+        raise SystemExit(
+            "Stopped. Run the same command again: it resumes where it stopped."
+        ) from None
     pool.shutdown()
 
-    answered = [done[k] for k in zip(pairs.question_id, pairs.doc_id) if k in done]
+    answered = [done[k] for k in zip(pairs.question_id, pairs.doc_id, strict=True) if k in done]
     tokens = sum(row.get("input_tokens") or 0 for row in answered)
     seconds = [row["seconds"] for row in answered if row.get("seconds")]
     speed = f"median {statistics.median(seconds):.2f}s per call" if seconds else "all cached"
@@ -165,7 +167,7 @@ if not args.limit:
     table = pairs.drop(columns="question")
     for model in MODELS:
         done = load_log(model, args.split)
-        keys = zip(table.question_id, table.doc_id)
+        keys = zip(table.question_id, table.doc_id, strict=True)
         table[f"p_{model}"] = [done.get(k, {}).get("p_yes") for k in keys]
     out = RESULTS / f"g1_relevance_exam_{args.split}_pairs.csv"
     table.to_csv(out, index=False)

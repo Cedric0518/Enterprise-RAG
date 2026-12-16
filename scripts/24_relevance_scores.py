@@ -59,7 +59,9 @@ def calibration(y: np.ndarray, p: np.ndarray) -> tuple[pd.DataFrame, float]:
     for b in range(10):
         inside = bins == b
         if inside.any():
-            rows.append((b, EDGES[b], EDGES[b + 1], inside.sum(), p[inside].mean(), y[inside].mean()))
+            rows.append(
+                (b, EDGES[b], EDGES[b + 1], inside.sum(), p[inside].mean(), y[inside].mean())
+            )
     table = pd.DataFrame(rows, columns=["bin", "low", "high", "pairs", "mean_p", "share_relevant"])
     ece = float((table.pairs * (table.share_relevant - table.mean_p).abs()).sum() / len(p))
     return table, ece
@@ -112,24 +114,26 @@ for split, df in frames.items():
         table, ece = calibration(y, p)
         calib.append(table.assign(split=split, model=c[2:]))
         yes_in_top = pd.Series(p[top] >= 0.5).groupby(df.question_id.to_numpy()[top]).sum()
-        scores.append({
-            "split": split,
-            "model": c[2:],
-            "pairs": len(df),
-            "relevant": int(y.sum()),
-            "auc": auc(y, p),
-            "auc_low": np.percentile(samples[c], 2.5),
-            "auc_high": np.percentile(samples[c], 97.5),
-            "tpr_at_0.5": tpr_half,
-            "tnr_at_0.5": tnr_half,
-            "yes_in_top10_at_0.5": yes_in_top.mean(),
-            "dev_threshold": thresholds[c],
-            "tpr_at_dev_threshold": tpr_dev,
-            "tnr_at_dev_threshold": tnr_dev,
-            "ece": ece,
-            "median_p_relevant": np.median(p[y]),
-            "median_p_irrelevant": np.median(p[~y]),
-        })
+        scores.append(
+            {
+                "split": split,
+                "model": c[2:],
+                "pairs": len(df),
+                "relevant": int(y.sum()),
+                "auc": auc(y, p),
+                "auc_low": np.percentile(samples[c], 2.5),
+                "auc_high": np.percentile(samples[c], 97.5),
+                "tpr_at_0.5": tpr_half,
+                "tnr_at_0.5": tnr_half,
+                "yes_in_top10_at_0.5": yes_in_top.mean(),
+                "dev_threshold": thresholds[c],
+                "tpr_at_dev_threshold": tpr_dev,
+                "tnr_at_dev_threshold": tnr_dev,
+                "ece": ece,
+                "median_p_relevant": np.median(p[y]),
+                "median_p_irrelevant": np.median(p[~y]),
+            }
+        )
     for a, b in combinations(cols, 2):
         gap = auc(y, df[a].to_numpy()) - auc(y, df[b].to_numpy())
         low, high = np.percentile(samples[a] - samples[b], [2.5, 97.5])

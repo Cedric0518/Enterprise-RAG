@@ -1,6 +1,6 @@
 # 0011. Hybrid search: reciprocal rank fusion does not beat Cohere Embed 5 alone
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-13
 
 ## Context

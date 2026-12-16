@@ -1,3 +1,9 @@
 judge,answers,n,incorrect_by_hand,TPR,TNR,agreement
 gpt-5.4,all,50,16,0.938,0.735,0.8
 gpt-5.4,random,30,5,1.0,0.96,0.967
+gemini,all,50,16,0.812,0.912,0.88
+gemini,random,30,5,0.8,0.96,0.933
+nemotron,all,50,16,0.375,1.0,0.8
+nemotron,random,30,5,0.6,1.0,0.933
+jev,all,50,16,0.875,0.941,0.92
+jev,random,30,5,0.8,1.0,0.967

@@ -63,7 +63,7 @@ deploy-bot: Deploy check: no active deploys; queue clear.
 Maya Patel: great — I'll update the PRD with these acceptance bullets and owners, then ping infra + customers for pilot opt-ins. Thanks all. :pray:
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -195,7 +195,7 @@ Notes to self / workshop talking points:
 End of doc — this remains a living draft. Update after first canary run with measured deltas and chosen quantization recipe.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -261,7 +261,7 @@ notes:
 Avoid promising specific 99.99% numbers until we have production telemetry across GPU families. This work should feed the automated SLA recommender (future PM ticket).
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -473,7 +473,7 @@ comments:
 2025-03-13 (Logan Wright): Final spec agreed. Action items moved to ENG tickets for SDK hooks + request-id propagation; Console team confirmed filter requirements.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -605,7 +605,7 @@ Revision history: 2024-11-18 initial draft by A. Patel; 2025-06-03 added SIEM sc
 
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** part
 
 **Note:** 
 
@@ -698,7 +698,7 @@ incident-bot: Handoff created: incident-1865054321 assigned to maria (oncall), n
 maria (oncall): final: mitigation successful, customer impact reduced, rollback + continuous-batching disable applied. Leaving follow-ups for tomorrow: 1) tuning fairness algorithm, 2) KV soft-eviction policy, 3) add scheduler canary to detect packing regressions. Marking thread for postmortem. :white_check_mark:
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -758,7 +758,7 @@ oncall_sre_amy: Closing shout: :white_check_mark: mitigation deployed, monitorin
 oncall_sre_ben: Acked. Taking over. -ben
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -832,7 +832,7 @@ timeline:
 2026-03-08 - Latency smoke tests performed by OutboundPilot; 95p token time target discussion
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -899,7 +899,7 @@ comments:
 2026-03-01: Miguel - Updated deployability matrix to include SDK surface estimate and console entitlement changes. Ready for pilot rollout.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -1003,7 +1003,7 @@ SLA tiering and burst policies are documented in the public admin runbook and ac
 Pilot customers for Tier B/A successfully onboarded with SLO monitoring and post-mortem playbook in place
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -1102,7 +1102,7 @@ morgan: Perfect. Posting these notes to the eng-doc after the meeting.
 -- end of thread --
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** part
 
 **Note:** 
 
@@ -1297,7 +1297,7 @@ Revision history:
 Contact: identity-compliance@redwood.internal
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** part
 
 **Note:** 
 
@@ -1422,7 +1422,7 @@ Related artifacts and links
 
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -1536,7 +1536,7 @@ release_notes:
 Templates can now (optionally) tag outbound Redwood API requests with a stable, privacy-safe identifier so Console/Analytics can measure template adoption and time-to-first-success. Telemetry is opt-in and defaults to off.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -1613,7 +1613,7 @@ win_criteria:
 Signed SOW for Dedicated + 30-day runbook and on-call handover; pilot metrics meet latency and fallback thresholds; legal sign-off on subprocessor list.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -1650,7 +1650,7 @@ release_notes:
 Aligned credential lifecycle and streaming ergonomics across Python, TypeScript, and Go SDKs. Introduced credential conduit abstraction, pauseable pullstream helpers, documented backoff defaults; bumped SDK versions (py:1.12.0, ts:2.7.0, go:1.9.0).
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -1825,7 +1825,7 @@ comments:
 2026-01-20 (Ravi Menon): Shipped final hierarchy/timers to ADR-042 and added acceptance test checklist references. Closing as Done; follow-ups tracked in ENG-2415 (dry run outputs evidence bundle) and ENG-2418 (burn alerts).
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -1922,7 +1922,7 @@ ENG throughput-to-node table delivered for small/medium/large model classes
 SE can produce capacity + cost + SLA proposal within 3 business days
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -2073,7 +2073,7 @@ Operational leads: Engineering Enablement (Leah Ortiz), Security (Diego Ramirez)
 
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -2201,7 +2201,7 @@ Avery: Will report back. Thanks team!
 
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** part
 
 **Note:** 
 
@@ -2265,7 +2265,7 @@ sales_notes:
 - Next demo: dedicated latency deep-dive with runtime engineer (Ravi) and infra lead (Tom from NovaSignal) — scheduled tentatively after POC metrics.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -2326,7 +2326,7 @@ resolution:
 Workaround applied: tenant override to reduce min_batch_fill_timeout_ms and disable adaptive_padding for BrightChat. Customer observed reduced p99 and no further timeouts. Engineering will implement a short-request fast-path and an opt-in per-tenant batching profile to prevent padding-driven holdbacks. Follow-up task (INT-4782) created for scheduling code change and canary rollout.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -2516,7 +2516,7 @@ Program Manager, Developer Experience
 Redwood Inference
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -2576,7 +2576,7 @@ suggested_migration:
 Python: use @resilient_stream on long-lived async generators; TypeScript: wrap generators with resilientGenerator; Go: implement StreamHandler and call stream.ReconnectWrap. Update session config to opt into heartbeat-aligned refresh behavior if you rely on manual refresh scheduling.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -2765,7 +2765,7 @@ lily: acknowledged. I'll prepare postmortem doc and schedule a 30m sync tomorrow
 end-of-thread-bot: thread closed for updates; reopen if metrics flare.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -2844,7 +2844,7 @@ maya (oncall): Handing follow-up to @olivia. I'll finish incident log and custom
 incident-bot: Incident marked mitigated (2611112222) by olivia. Duration: 00:25:44. Add postmortem when ready.
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -3003,7 +3003,7 @@ Last review: 2025-11-20 by Sanjay Patel
 
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -3144,7 +3144,7 @@ Director, Digital Platform | CedarCare Health
 ']
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 
 
@@ -3445,7 +3445,7 @@ output.empty=0
 
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** conflict
 
 **Note:** 
 
@@ -3483,6 +3483,6 @@ Jamie: ok see y'all at 6:50 for pre-draft banter. and Alex: save a chip from the
 Alex: will sacrifice the chip to the fantasy gods. may their RNG be merciful. :pray:
 ~~~~
 
-**Contains the answer:** 
+**Contains the answer:** no
 
 **Note:** 

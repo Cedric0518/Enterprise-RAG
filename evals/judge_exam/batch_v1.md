@@ -64,7 +64,7 @@ factual conflict or wrong number. Add a short note when the case is not obvious.
 > - The emitter implements a global cap and emits `shadow_cardinality_dropped_total{reason=...}` when protection trips.
 > - CI lint/tests fail the build if the metric label set doesn't match the allowlist.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -114,7 +114,7 @@ factual conflict or wrong number. Add a short note when the case is not obvious.
 > - **Compatibility gates:** Version compatibility runs before any destructive action. Errors include `RWBI-RESTORE-0007` (format too old) and `RWBI-RESTORE-0008` (format too new). The CRD check suggests `kubectl get crd | grep redwood`.
 > - **Status:** Explicit CRD preflight listing and bootstrap improvements were logged as follow-ups for the next installer and docs release (SUP-18421; ENG-9822).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -141,7 +141,7 @@ factual conflict or wrong number. Add a short note when the case is not obvious.
 > 
 > Mitigations in the documents: normalize the prefix at both ingress and the key writer, make normalization idempotent across read and write, include the model and a tenant namespace or salt in the key, and add fuzz and unit tests for slash edge cases.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -160,7 +160,7 @@ factual conflict or wrong number. Add a short note when the case is not obvious.
 
 > Option B (24-month) in the LaunchDarkly renewal thread proposed a peak throughput SLA for bursts of up to 4M evaluations/min.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -180,7 +180,7 @@ factual conflict or wrong number. Add a short note when the case is not obvious.
 
 > Managers need to score at least 80% on the 6-question quiz. The required microlearning, "PIP Documentation & Calibration (Managers)", is due 2026-06-05.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -200,7 +200,7 @@ factual conflict or wrong number. Add a short note when the case is not obvious.
 
 > Approximately 120 GB compressed (SRE estimate for the 12-month prod-us-east export, which depends on the event retention window and was extrapolated from a 7-day sample).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -236,7 +236,7 @@ factual conflict or wrong number. Add a short note when the case is not obvious.
 > - Clamp MSS on the NAT or tunnel endpoint.
 > - Cap TLS record size or use smaller range sizes (Docs 1, 6, 8).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -298,7 +298,7 @@ Credits wording: do not promise credits and do not write "SLA breach" or any adm
 > - Legal-approved phrasing: "We experienced a service degradation impacting streaming stability in us-east" and "We're reviewing your request under our service credit policy" (Doc 2).
 > - A goodwill credit must be documented as goodwill, not as an SLA admission. It requires VP CS approval (Docs 2, 9).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -329,7 +329,7 @@ Credits wording: do not promise credits and do not write "SLA breach" or any adm
 > - Request Flows blueprint: routine non-disruptive changes Mon–Fri 03:00–06:00 UTC.
 > - Operational Catalog: low-risk infra Mon–Thu 10:00–18:00 PT.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -476,7 +476,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 >   - Audit pipeline break, if contractually required.
 >   - Control plane cannot reconcile.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -615,7 +615,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > - Record the cluster-by-cluster outcome in the incident timeline, and promote the hotfix into the regular release (Doc 8).
 > - Open a follow-up work item for a proper fix and regression tests if the EPC skipped tests, changed behavior, or was a partial rollout (Doc 5).
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -641,7 +641,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > 
 > Redwood also wants a maximum cap of 6 months' fee. This proposal was sent to legal.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -694,7 +694,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > - Retention and weekly active apps need tagged traffic, so they will be undercounted for proxy-restricted enterprise users.
 > - Enterprise adoption metrics may be undercounted by design (Doc 5). Self-serve KPIs should still be measurable.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -713,7 +713,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 
 > The plan priced at $25 per month is the "Builder" tier in the nano-tiering scratchpad, and it includes 10M tokens per month (10 million).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -739,7 +739,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > 
 > The document that most directly matches the question is Doc 1, the Access & Ops Playbook, which covers the access and permissions lifecycle. It sets contractor access at a default maximum of 90 days, with extensions requiring reapproval.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -779,7 +779,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > 
 > `manifest.certchain.pem` and `SBOM/` are optional at the top level.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -840,7 +840,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > - Re-enable paging for one top model in one region first.
 > - Only after that, enable rollout gates, in advisory mode before blocking mode.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -870,7 +870,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > - 500 requests per slice for high-variance tasks (chat/long-context).
 > - 100 requests per slice for low-variance embeddings or deterministic reranks.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -909,7 +909,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > - Configure per-route burst pools and priority weights, and exclude probes from accounting.
 > - Purge or force-sync edge refill state. The permanent fixes are transactional, idempotent, ACK'd refill broadcasts.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1096,7 +1096,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 > - File follow-up tasks for any threshold violations or customer escalations.
 > - Retain rollout plans and approval records for at least 2 years.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1117,7 +1117,7 @@ Customer communications must also be ready at GO time per the Planned Maintenanc
 
 > Document 1 describes the include refactor (PR #4219) failure. After the fix, deploy-bot reported "deploy succeeded: prod docs site updated (yay)", and the final status was: "final status: success, linkcheck warnings only (no broken fragments)."
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1166,7 +1166,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > - The runbook alert is `Retry-After missing rate > 0.5% for 5m`. Widespread missing headers are treated as SEV-2, with a short-term workaround of forcing a default Retry-After at the gateway and rolling back the related flag (Doc 4).
 > - Related gateway metrics: `gateway_429_missing_retry_after_count` and `gateway_error_missing_request_id_count` (Doc 8), plus Retry-After histograms (Docs 3, 7).
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1207,7 +1207,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 
 > Documents 2 and 5 are separate plant-care guidelines. Document 2 covers shared-space plants and Document 5 is the 2027 Desk Jungle update. They add rules for plant trays, toxic plants and pot size, but they do not set a different approval process for large planters.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1234,7 +1234,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 
 > They also asked about retention controls and deletion APIs.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1291,7 +1291,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 
 > Do not describe cached-DEK reads as a way to keep decrypting during an outage, as Docs 5 and 9 suggest. That would conflict with the approved wording, and the ADR and Standard do not authorize it.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1351,7 +1351,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > - The ADR suppresses low-confidence intent tasks when high-touch marketing is active.
 > - The Week 1 email proposes intent-only gating, with security/compliance intent for paid accounts as the exception, plus a 7-day re-notification suppression unless severity increases.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1395,7 +1395,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 
 > **Escalation for a contractual commitment:** Route to Legal and GRC (Olga Petrov, Daniel Carter, and Security Engineering where technical claims are involved). Respond with: "We can evaluate specific contractual residency requirements; please share the questionnaire language." Jordan Blake asked to be looped in early if this gates the deal. Do not make custom commitments in email.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1433,7 +1433,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > - Doc 6 describes a single retry without the telemetry headers if the failure is header-related, plus a log warning. Doc 2 says to log a warning suggesting disabling tagging.
 > - The disable switch is inconsistently named: `REDWOOD_TEMPLATE_TELEMETRY=0` in most docs, `REDWOOD_TEMPLATE_TELEMETRY_ENABLED=false` in Doc 8, and `=off` in Doc 3.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1456,7 +1456,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 
 > The sampleapp added a defensive normalizer from `redwood.utils`. Doc 2 calls it `ensure_rerank_groups`, used as `rr = ensure_rerank_groups(reranks)`. Docs 3 and 5 call it `normalize_rerank`, used as `rr_norm = normalize_rerank(rr)` (Doc 5 places it in `redwood.utils.batch`).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1490,7 +1490,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 
 > The documents do not single out one cause for the spike. If you mean a specific tenant or time, the matching incident above applies. The common thread is large or high-rate embedding uploads combined with streaming traffic, which overloaded ingress, proxy and runtime resources and caused runtime restarts and upstream connection resets.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1510,7 +1510,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 
 > Arcadia's p95 latency target for interactive queries is 150ms (anything above 250ms is a problem). They said they would aim to have the sample requests uploaded by Friday.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1549,7 +1549,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > **Acceptance test**
 > - If local-only mode was requested, include a local-only mode test in the acceptance checklist.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1589,7 +1589,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 
 > The scope section of the same PRD lists a somewhat different set: request_id, tenant_id, original_variant, fallback_variant, timestamp, reason_code, token_counts (input/added), kv_cache_state, sequence_length, latency_metrics.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1616,7 +1616,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > 1. ENG-23145 (autoscaler safety checks)
 > 2. PM-904321 (Console intake form redesign)
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1659,7 +1659,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 > - A visible focus ring is required (Docs 2, 6, 7).
 > - Screen readers announce the metric name, value and trend, and state changes use live regions (Docs 1, 4).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1680,7 +1680,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 
 > The target was about 25 ms, a 10% reduction from the 28 ms baseline for 1–8 token sequences.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1700,7 +1700,7 @@ Going forward, consistency is guarded by explicit observability and canary gates
 
 > Document 1 (the attestation-aware Secrets Gateway) sets the default audit retention at 90 days hot and 1 year cold. Customers can override this through a module variable.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1754,7 +1754,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > 
 > **HTTP status:** The finalized mapping is 429 for tenant, pool and fairness denials. It is 503 for the circuit breaker, admission timeout and invalid config. Baseline Dedicated traffic stays protected.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1780,7 +1780,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > - Priya Raman said the process is a Helm upgrade with "fingers crossed," and that rollback was manual.
 > - Evan Wu said pre-upgrade jobs can time out and Helm rolls back, but the DB has already been migrated.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1807,7 +1807,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > 
 > Nothing in the documents shows which date is correct. All three give the same time, 09:00 UTC, so the only difference is the day.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1830,7 +1830,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > 
 > The immediate mitigation was a runtime config update on the routing layer that gave the explicit tenant pin absolute precedence over node affinity in the tiebreaker logic. The previous comparator order was [host_health, node_affinity, tenant_pin]. The hotfix was rolled out to us-east only, at 2026-03-10 11:05 UTC. The affected rate dropped to about 0.3% of pinned requests.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1849,7 +1849,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 
 > Telemetry 50, capacity volatility 30, compatibility 20 (signals normalized to 0-100 and weighted by observed incident contribution; to be recalibrated after 4 weeks of probes).
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1884,7 +1884,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > - It avoids cross-region failover egress and cache rehydration costs.
 > - Procurement in ap-southeast is constrained, so that commitment is capped.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1903,7 +1903,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 
 > Priya Kapoor (Redwood SE) said the typical time to first token for a self-serve user is 15–30 minutes. That assumes a small sample payload and a Postman/curl test. She also said that with the PLG flow, keys and SDKs can be obtained in under an hour.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1928,7 +1928,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > 
 > **+8% above the band midpoint (a one-time exception, base $168,000), capped so total comp stays within the approved band ceiling.**
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -1957,7 +1957,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > 4. Enable an audit sink for KMS and Vault decrypts (90 days).
 > 5. Search other buckets and objects for ciphertext patterns.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -1980,7 +1980,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > 
 > The documents do not say how a missing `max_tokens` key is handled differently. Document 1 only says the normalizer preserves explicit nulls and accepts string or numeric encodings. So the documents give no stated difference between null and omitted.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -2017,7 +2017,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > 
 > Other documents describe similar truncation from OS socket resets on backgrounding or network changes, but Document 1 is the one tied to the Apple HTTP proxy and coalesced-FIN behavior.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**
 
@@ -2047,7 +2047,7 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 > - **Fractured Context (Document 3):** a per-customer LRU store in Redis holds hot sessions, and long-term anchors go to S3 with a 30-day TTL.
 > - **Cobalt (Document 5):** the last 24h stays in a local sidecar cache, and older data is archived to object storage and fetched on demand.
 
-**Verdict:** ?
+**Verdict:** incorrect
 
 **Note:**
 
@@ -2098,6 +2098,6 @@ Burst customers will see denial reason SLO_GATED when the SLO gate is active. If
 >   - If an image signature mismatch is reported, quarantine the tag by marking it blocked in the promotion ledger.
 >   - If problems persist for more than 10m, revert the registry image tag on the affected warm pools to the previous production tag (`terraform apply -var='image_tag=${PREV_TAG}'`) and trigger the warm-pool rolling-replace job if nodes are stuck.
 
-**Verdict:** ?
+**Verdict:** correct
 
 **Note:**

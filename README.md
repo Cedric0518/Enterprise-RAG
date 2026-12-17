@@ -54,8 +54,14 @@ correction step (decision [0013](docs/decisions/0013-answer-generation-and-judge
 | Completeness | 81.3% | 83.8% |
 
 All 500 questions: 75.7. When an expected document is among the 10 given to Claude, the answer is
-correct 89% of the time (382 of 428); when none is, 5% (2 of 42). These scores use the
-leaderboard's judge but not its full corpus nor its generator: they are not a leaderboard entry.
+correct 89% of the time (382 of 428); when none is, 5% (2 of 42).
+
+For scale, the [official leaderboard](https://onyx.app/enterpriserag-bench) puts Onyx + GPT-5.4 at
+72.4, OpenAI File Search at 61.0, Azure AI Search at 48.4 and LangChain at 25.0. The comparison is
+indicative only: the leaderboard runs on the full corpus with the evaluation's correction step,
+this run on a 50,000-document subset (slightly easier: about 1 point of retrieval recall, decision
+0009) without it (harsher: GPT-5.4 failed 9 of 34 good answers on the judge exam, the kind of
+error the correction step is meant to catch). It is not a leaderboard entry.
 
 The judge's exam (decision [0014](docs/decisions/0014-judge-exam-and-decision-models.md)): 50
 answers graded by hand first, then by GPT-5.4 and by three decision models (Jev 1.14, Gemini
